@@ -264,6 +264,70 @@
   .field.ifr .unit:not(.on){opacity:0}
   .field.ifr .unit .info,.field.ifr .ohd,.field.ifr .vig{opacity:0}
   .links{z-index:2 !important}
+  .field.shake2 .shk{animation:sshk2 calc(.42s*var(--sp,1))}
+  @keyframes sshk2{15%{transform:translate(-14px,9px)}30%{transform:translate(12px,-8px)}50%{transform:translate(-8px,6px)}70%{transform:translate(5px,-3px)}85%{transform:translate(-2px,2px)}}
+
+  /* 속도 주사위 · 의도 칸 */
+  .unit .spd{position:absolute;left:-4px;top:-2px;z-index:4;width:26px;height:26px;border-radius:6px;background:#1c1720;border:1.5px solid var(--gold);color:var(--gold);
+    font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 2px 6px #000}
+  .unit .chip{border-left-color:var(--ac)}
+  .chip .csp{display:inline-block;min-width:17px;padding:0 3px;margin-right:4px;border-radius:3px;background:#2a2016;border:1px solid #5a4626;color:var(--gold);font-weight:900;text-align:center}
+  .chip.no{opacity:.4;cursor:not-allowed}
+  /* 유닛 정보 */
+  .bar{position:relative}
+  .bar .tk{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#f4ead6;box-shadow:0 0 3px #000}
+  .unit .info .sub{align-items:center}
+  .rsr{display:flex;gap:2px}
+  .rsr span{font-size:9px;line-height:13px;padding:0 3px;border-radius:2px;background:#2a2430;color:#a8a0ac}
+  .rsr .w{background:#6a1c22;color:#ffc2b0} .rsr .r{background:#1d2a40;color:#a8c8ff}
+  .st.para{color:#e8d050;border-color:#e8d050} .st.bind{color:#9a94a0;border-color:#9a94a0} .st.haste{color:#5ad0e0;border-color:#5ad0e0}
+  .st.stg{color:#fff;background:#8a1c2a;border-color:#ff5a5a} .st.pan{color:#fff;background:#4a2a7a;border-color:#a98bff}
+  .unit.stag .spr{transform:translateY(7%) rotate(-9deg)}
+  .unit.stag .spr svg{filter:saturate(.25) brightness(.7)}
+  .unit.stag .spr::before{content:'흐트러짐';position:absolute;left:50%;top:30%;transform:translateX(-50%) rotate(-8deg);z-index:5;padding:1px 6px;font-size:11px;font-weight:900;
+    color:#fff;background:#8a1c2a;border:1px solid #ff5a5a;white-space:nowrap}
+  .asg.bad{color:#ff8a8a} .asg .rso{color:#e6c46a;font-weight:700}
+  .float.bleedf{color:var(--bleed);font-size:14px}
+  /* 속성 자원 */
+  .pool{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}
+  .pool span{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--txt)}
+  .pool span i{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px var(--ac)}
+  .pool span.z{opacity:.35}
+  /* 스킬 카드 */
+  .skill{border-top:3px solid var(--ac,var(--line));position:relative}
+  .skill .tg{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--dim);margin-bottom:1px}
+  .skill .tg .af{font-style:normal;color:var(--ac)}
+  .skill .cost{display:inline-flex;gap:2px;margin-left:auto}
+  .skill .cost i{font-style:normal;font-size:10px;font-weight:800;color:#111;background:var(--ac);border-radius:3px;padding:0 4px}
+  .skill.awk{background:linear-gradient(160deg,#2a1d10,#1c1920 60%);box-shadow:inset 0 0 0 1px rgba(230,196,106,.25)}
+  .skill.awk:not(:disabled) b{color:var(--gold)}
+  .act .hint .warn{color:#ff8a8a} .act .hint .dim{color:var(--dim);font-size:11px;font-weight:400}
+  /* 유형별 타격 */
+  .unit .thr{position:absolute;top:44%;left:-70%;right:-70%;height:3px;z-index:5;background:linear-gradient(90deg,transparent,#fff 40%,#ffd27a 60%,transparent);
+    box-shadow:0 0 12px #ffb040;transform-origin:calc(50% + var(--d)*50%) 50%;transform:scaleX(0);animation:thr calc(.26s*var(--sp,1)) ease-out forwards}
+  @keyframes thr{55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+  .unit .ring{position:absolute;left:50%;top:44%;width:16px;height:16px;margin:-8px;border-radius:50%;border:3px solid #fff3d0;z-index:5;animation:ring calc(.32s*var(--sp,1)) ease-out forwards}
+  @keyframes ring{to{transform:scale(5) scaleX(.45);opacity:0}}
+  .unit .shock{position:absolute;left:50%;top:46%;width:24px;height:24px;margin:-12px;border-radius:50%;border:5px solid rgba(255,226,190,.95);z-index:5;animation:shock calc(.42s*var(--sp,1)) ease-out forwards}
+  .unit .shock.s2{animation-delay:calc(.07s*var(--sp,1));border-color:rgba(255,160,90,.8)}
+  @keyframes shock{from{transform:scale(.3)}to{transform:scale(8);opacity:0;border-width:1px}}
+  .unit .shield{position:absolute;inset:6% 10%;z-index:5;border-radius:45%;border:2px solid var(--guard);background:radial-gradient(rgba(127,178,217,.35),transparent 70%);animation:shd calc(.4s*var(--sp,1)) ease-out forwards}
+  @keyframes shd{from{transform:scale(.8);opacity:1}to{transform:scale(1.15);opacity:0}}
+  .unit .dmg small{display:block;font-size:.38em;letter-spacing:.1em;text-align:center;margin-bottom:-4px}
+  .unit .dmg.weak{color:#ffb03a;font-size:clamp(30px,6vh,54px);text-shadow:0 3px 0 #000,0 0 18px rgba(255,150,40,.9)}
+  .unit .dmg.resist{color:#a8b8d0;font-size:clamp(20px,4vh,34px);text-shadow:0 3px 0 #000}
+  /* 스킬 이름 컷인 */
+  .fcut{position:absolute;bottom:7%;z-index:32;display:flex;flex-direction:column;padding:6px 26px 7px;min-width:220px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.6));border-left:5px solid var(--ac);animation:cutL calc(1.1s*var(--sp,1)) cubic-bezier(.2,.9,.3,1) forwards}
+  .fcut.L{left:0;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+  .fcut.R{right:0;text-align:right;border-left:0;border-right:5px solid var(--ac);background:linear-gradient(270deg,rgba(0,0,0,.88),rgba(0,0,0,.6));
+    clip-path:polygon(18px 0,100% 0,100% 100%,0 100%);animation-name:cutR}
+  .fcut .ty{font-size:11px;letter-spacing:.2em;color:var(--ac)}
+  .fcut b{font-size:clamp(18px,3vw,28px);font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 0 12px var(--ac)}
+  .fcut .aw{font-size:11px;font-weight:900;color:#111;background:var(--gold);padding:0 6px;align-self:flex-start;margin-top:2px}
+  .fcut.R .aw{align-self:flex-end}
+  @keyframes cutL{0%{transform:translateX(-110%)}18%{transform:none}80%{transform:none;opacity:1}100%{transform:translateX(-30%);opacity:0}}
+  @keyframes cutR{0%{transform:translateX(110%)}18%{transform:none}80%{transform:none;opacity:1}100%{transform:translateX(30%);opacity:0}}
 </style>
 </head>
 <body>
@@ -431,6 +495,88 @@ const TINT_COLS = {
   kito: ['#ece8e0', '#c4c0b6', '#dcd8cf', '#d0ccc2', '#9a968c'],
 };
 const idOf = (key, id) => IDS[key].find(x => x.id === id) || IDS[key][0];
+
+/* ---------- 전투 규칙 확장 데이터 ----------
+   속성(7가지): 스킬마다 하나. 같은 속성 스킬이 이웃 칸에 이어지면 '공명'으로 위력이 오르고,
+   스킬을 쓰면 그 속성 자원이 쌓여 '각성' 스킬에 쓰인다.
+   유형: 베기 / 관통 / 타격 — 대상의 내성에 따라 피해 배율이 달라진다. */
+const AFF = {
+  ember: { name: '불씨', c: '#e8652e' },
+  blood: { name: '핏빛', c: '#d03848' },
+  iron:  { name: '쇳빛', c: '#93a6bb' },
+  ash:   { name: '잿빛', c: '#b3a7b1' },
+  light: { name: '빛',   c: '#e6c46a' },
+  shade: { name: '그늘', c: '#9373e0' },
+  thorn: { name: '가시', c: '#62b569' },
+};
+const TYPE = { slash: '베기', pierce: '관통', blunt: '타격' };
+const DEF_NAME = { guard: '방어', evade: '회피', counter: '반격' };
+const RES_NAME = v => (v >= 2 ? '치명' : v >= 1.5 ? '약점' : v > .9 ? '보통' : v >= .75 ? '견딤' : '저항');
+
+Object.assign(SK, {
+  // 덱을 세 장으로 맞추려고 추가한 공격 스킬
+  d0:  { name: '방패 밀치기', base: 3, coins: 2, bonus: 3 },
+  d10: { name: '어깨치기', base: 4, coins: 1, bonus: 6 },
+  d11: { name: '쇠사슬 휘두르기', base: 3, coins: 2, bonus: 3, bind: 2 },
+  k10: { name: '견제 사격', base: 3, coins: 2, bonus: 3, haste: 2 },
+  // 수비 스킬 (스킬 패와 별개로 늘 쓸 수 있음)
+  rdef: { name: '흘려내기', base: 4, coins: 1, bonus: 5, def: 'evade' },
+  sdef: { name: '몸 낮추기', base: 3, coins: 2, bonus: 3, def: 'evade' },
+  kdef: { name: '맞받아치기', base: 3, coins: 2, bonus: 4, def: 'counter' },
+  // 각성 스킬: 속성 자원을 써서 한 번 쓰는 필살기
+  x_rhea:  { name: '잿불 장막', base: 7, coins: 3, bonus: 4, bleed: 3, awk: { ember: 3, blood: 2 } },
+  x_doyun: { name: '부서지지 않는 문', base: 8, coins: 2, bonus: 6, teamGuard: 8, awk: { iron: 4 } },
+  x_serin: { name: '삼킨 태양', base: 5, coins: 3, bonus: 4, burn: 3, burnAll: 2, awk: { ember: 3, light: 2 } },
+  x_kito:  { name: '마지막 패', base: 3, coins: 4, bonus: 6, gamble: true, awk: { shade: 3, light: 1 } },
+});
+for (const id in SK) if (SK[id].guard) { SK[id].def = 'guard'; delete SK[id].guard; }
+SK.k9.def = 'evade';
+Object.assign(SK.e_thread, { bind: 1 });
+Object.assign(SK.e_mar2, { para: 2 });
+Object.assign(SK.e_bell3, { para: 1 });
+const SK_META = {
+  r1: ['slash', 'ember'], r2: ['pierce', 'blood'], r3: ['slash', 'ember'],
+  r4: ['slash', 'blood'], r5: ['slash', 'shade'], r6: ['slash', 'blood'],
+  r7: ['pierce', 'light'], r8: ['slash', 'light'], r9: ['slash', 'light'],
+  d0: ['blunt', 'iron'], d1: ['blunt', 'iron'], d3: ['blunt', 'ash'],
+  d10: ['blunt', 'iron'], d4: ['blunt', 'iron'], d6: ['blunt', 'ember'],
+  d11: ['blunt', 'iron'], d7: ['blunt', 'shade'], d9: ['slash', 'shade'],
+  s1: ['pierce', 'ember'], s2: ['slash', 'ember'], s3: ['blunt', 'ember'],
+  s4: ['pierce', 'ash'], s5: ['blunt', 'light'], s6: ['blunt', 'ash'],
+  s7: ['pierce', 'thorn'], s8: ['pierce', 'thorn'], s9: ['blunt', 'thorn'],
+  k1: ['pierce', 'shade'], k2: ['pierce', 'light'], k3: ['pierce', 'shade'],
+  k4: ['slash', 'shade'], k5: ['pierce', 'light'], k6: ['pierce', 'shade'],
+  k10: ['pierce', 'iron'], k8: ['pierce', 'iron'],
+  kdef: ['pierce', 'shade'],
+  x_rhea: ['slash', 'ember'], x_doyun: ['blunt', 'iron'], x_serin: ['blunt', 'ember'], x_kito: ['pierce', 'shade'],
+  e_bite: ['slash', 'blood'], e_club: ['blunt', 'ash'], e_rust: ['slash', 'blood'], e_roar: ['blunt', 'ember'],
+  e_debt: ['blunt', 'shade'], e_knuck: ['blunt', 'iron'], e_thread: ['slash', 'shade'], e_puppet: ['blunt', 'ash'],
+  e_mar1: ['pierce', 'blood'], e_mar2: ['slash', 'shade'], e_purge: ['pierce', 'ember'], e_lance: ['pierce', 'light'],
+  e_bell1: ['blunt', 'light'], e_bell2: ['pierce', 'light'], e_bell3: ['blunt', 'ash'],
+};
+for (const id in SK_META) { SK[id].type = SK_META[id][0]; SK[id].aff = SK_META[id][1]; }
+
+// 속도 주사위 범위 · 유형별 내성(배율) · 각성 스킬
+Object.assign(HEROES.rhea,  { spd: [4, 7], rs: { slash: .75, pierce: 1, blunt: 1.5 }, awk: 'x_rhea' });
+Object.assign(HEROES.doyun, { spd: [2, 5], rs: { slash: .75, pierce: .5, blunt: 1.5 }, awk: 'x_doyun' });
+Object.assign(HEROES.serin, { spd: [3, 6], rs: { slash: 1.5, pierce: 1, blunt: .75 }, awk: 'x_serin' });
+Object.assign(HEROES.kito,  { spd: [5, 8], rs: { slash: 1.5, pierce: .75, blunt: 1 }, awk: 'x_kito' });
+Object.assign(FOES.rat,       { spd: [3, 6], rs: { slash: 1.5, pierce: 1, blunt: 1 } });
+Object.assign(FOES.ratboss,   { spd: [3, 7], rs: { slash: 1, pierce: 1.5, blunt: .75 }, stg: [.6, .3] });
+Object.assign(FOES.collector, { spd: [3, 6], rs: { slash: 1, pierce: .75, blunt: 1.5 } });
+Object.assign(FOES.puppet,    { spd: [4, 7], rs: { slash: 2, pierce: .5, blunt: 1 } });
+Object.assign(FOES.marion,    { spd: [4, 8], rs: { slash: 1.5, pierce: .5, blunt: 1 }, stg: [.7, .4] });
+Object.assign(FOES.purger,    { spd: [3, 6], rs: { slash: .75, pierce: 1, blunt: 1.5 } });
+Object.assign(FOES.aurel,     { spd: [4, 8], rs: { slash: .5, pierce: 1, blunt: 1.5 }, stg: [.75, .5, .25] });
+
+// 인격별 스킬 패(스킬1 ×3, 스킬2 ×2, 스킬3 ×1)와 수비 스킬
+IDS.rhea.forEach(x => { x.def = 'rdef'; });
+IDS.serin.forEach(x => { x.def = 'sdef'; });
+IDS.kito.forEach(x => { x.def = 'kdef'; });
+Object.assign(idOf('kito', 'sniper'), { skills: ['k10', 'k8', 'k2'], def: 'k9' });
+Object.assign(idOf('doyun', 'base'), { skills: ['d0', 'd1', 'd3'], def: 'd2' });
+Object.assign(idOf('doyun', 'guard'), { skills: ['d10', 'd4', 'd6'], def: 'd5' });
+Object.assign(idOf('doyun', 'exec'), { skills: ['d11', 'd7', 'd9'], def: 'd8' });
 
 const BATTLES = {
   b1: { title: '녹슨 배수로', foes: ['rat', 'rat', 'rat'] },
@@ -1125,19 +1271,20 @@ function overlay(html, buttons) {
 function showHelp(after) {
   overlay(`<h2 class="serif">전투 방법</h2>
     <ol>
-      <li>아래쪽 <b>아군 카드</b>를 누르고, 쓸 <b>스킬</b>을 고릅니다.</li>
-      <li>적 위에 뜬 <b>붉은 의도 칸</b>을 누르면 그 공격과 <b>합(맞대결)</b>을 겨룹니다.<br>
-          적 <b>카드</b>를 누르면 합 없이 바로 공격합니다. 대신 그 적의 공격은 막지 못하고 그대로 맞습니다.</li>
-      <li><b>합</b>: 양쪽이 동전을 던져 위력을 비교합니다. 진 쪽은 동전 하나가 깨집니다.
-          한쪽 동전이 다 깨질 때까지 반복하고, 이긴 쪽이 남은 동전 수만큼 공격합니다.</li>
-      <li>위력 = 기본 위력 + (앞면 하나마다 보너스). <b>결의</b>가 높을수록 앞면이 잘 나옵니다.
-          합에서 이기거나 적을 쓰러뜨리면 결의가 오르고, 지면 떨어집니다.</li>
-      <li>모든 인물에게는 <b class="h">◆ 기믹</b>(고유 능력)이 있습니다. 카드 이름 아래에 표시되고, 적도 저마다 기믹이 있습니다.</li>
-      <li><b>인격</b>: 같은 인물의 다른 모습입니다. 스킬·기믹·체력이 달라지며, 전투 전 <b>인격 편성</b>에서 고릅니다. 새 인격은 보상의 <b>인격 각성</b>으로 열립니다.</li>
-      <li><b>버티기</b> 같은 방어 스킬은 이번 턴에 맞는 피해를 막아 줍니다.</li>
-      <li>상태: <span style="color:var(--bleed)">출혈</span>(행동할 때 피해) ·
-          <span style="color:var(--burn)">화상</span>(턴 끝에 피해) ·
-          <span style="color:var(--vuln)">취약</span>(받는 피해 30% 증가)</li>
+      <li><b>속도</b>: 매 턴 모두가 속도 주사위를 굴립니다 (아군 그림 왼쪽 위 숫자, 적 공격 칸 앞 숫자). 빠른 순서대로 움직입니다.</li>
+      <li><b>스킬 패</b>: 인격마다 스킬1 세 장, 스킬2 두 장, 스킬3 한 장이 섞여 있고, 매 턴 <b>두 장</b>을 손에 듭니다. 쓴 스킬은 새로 뽑습니다.
+          <b>수비 스킬</b>(방어·회피·반격)은 언제든 쓸 수 있습니다.</li>
+      <li><b>합</b>: 적 머리 위 공격 칸을 누르면 그 공격과 맞대결합니다. <b>나를 노리는 공격</b>이거나 <b>내가 더 빠를 때</b>만 걸 수 있습니다.
+          양쪽이 동전을 던져 위력을 비교하고, 진 쪽은 동전 하나가 깨집니다. 이긴 쪽이 남은 동전으로 공격합니다.
+          적 몸을 누르면 합 없이 바로 칩니다(일방 공격) — 대신 막지 않은 적의 공격은 그대로 들어옵니다.</li>
+      <li><b>유형과 내성</b>: 공격은 <b>베기·관통·타격</b> 중 하나입니다. 체력 아래 <b>베 관 타</b> 칸이 붉으면 약점(피해 ×1.5 이상), 푸르면 저항입니다.</li>
+      <li><b>흐트러짐</b>: 체력 막대의 흰 눈금 아래로 떨어지면 흐트러집니다. 남은 행동이 취소되고 다음 턴에 움직이지 못하며, 받는 피해가 <b>×2</b>가 됩니다.</li>
+      <li><b>결의</b>: 높을수록 동전 앞면이 잘 나옵니다. 합에서 이기거나 적을 쓰러뜨리면 오르고, 지거나 동료가 쓰러지면 떨어집니다. −45까지 떨어지면 <b>공황</b>에 빠져 한 턴 제멋대로 움직입니다.</li>
+      <li><b>속성과 공명</b>: 스킬마다 속성 색이 있습니다. 한 턴에 아군 여럿이 <b>같은 속성</b> 스킬을 고르면 공명해 그 스킬들의 위력이 오릅니다(2개 +1, 3개 +2, 4개 +3).
+          스킬을 쓰거나 합에서 이기면 그 속성 <b>자원</b>이 쌓이고(위쪽 색 점), 모이면 인물마다 하나뿐인 <b class="h">각성</b> 스킬을 쓸 수 있습니다.</li>
+      <li>상태: <span style="color:var(--bleed)">출혈</span>(공격 동전마다 피해) · <span style="color:var(--burn)">화상</span>(턴 끝 피해) · 숫자는 <b>세기·남은 횟수</b>입니다.
+          <span style="color:var(--vuln)">취약</span>(받는 피해 +30%) · <span style="color:#e8d050">마비</span>(동전이 뒷면 고정) · 속박/신속(다음 턴 속도 −/+)</li>
+      <li>모든 인물에게는 <b class="h">◆ 기믹</b>(고유 능력)이 있고, 전투 전 <b>인격 편성</b>에서 인격을 바꿀 수 있습니다.</li>
     </ol>
     <p style="color:var(--dim);font-size:13px">모두 정했으면 <b>전투 개시</b>. 귀찮으면 <b>자동 배정</b>을 눌러도 됩니다.</p>`,
     [{ label: '알겠어', main: true, fn: after }]);
@@ -1147,15 +1294,29 @@ function showHelp(after) {
    전투
    ========================================================= */
 function makeUnit(key, side, i) {
+  const base = { side, key, stk: 0, cds: {}, bleed: 0, bleedC: 0, burn: 0, burnC: 0, vuln: 0, para: 0, bind: 0, haste: 0, guard: 0,
+    stag: 0, stgIdx: 0, panic: false, speeds: [], alive: true };
   if (side === 'ally') {
     const h = HEROES[key], idn = curId(key), add = idn.hp || 0, mx = G.maxHp[key] + add;
-    return { uid: 'a' + i, key, side, name: h.name, idName: idn.name, color: h.color, maxHp: mx, hp: clamp(G.hp[key] + add, 1, mx), hpAdd: add,
-      res: G.bonus.res, skills: idn.skills, psv: idn.psv, stk: 0, art: identArt(key, idn), cds: {}, bleed: 0, burn: 0, vuln: 0, guard: 0, alive: true, slots: 1 };
+    const u = Object.assign(base, { uid: 'a' + i, name: h.name, idName: idn.name, color: h.color, maxHp: mx, hp: clamp(G.hp[key] + add, 1, mx), hpAdd: add,
+      res: G.bonus.res, skills: idn.skills, def: idn.def, awk: h.awk, psv: idn.psv, art: identArt(key, idn), slots: 1,
+      spd: h.spd, rs: h.rs, stg: [.35], deck: [], hand: [] });
+    refillHand(u);
+    return u;
   }
   const f = FOES[key];
-  return { uid: 'f' + i, key, side, name: f.name, color: f.boss ? '#8a1c2a' : '#4a2a33', maxHp: f.hp, hp: f.hp,
-    res: f.boss ? 10 : 0, skills: f.skills, psv: f.psv, stk: 0, art: ART[key], cds: {}, bleed: 0, burn: 0, vuln: 0, guard: 0, alive: true, boss: !!f.boss, slots: f.slots || 1 };
+  return Object.assign(base, { uid: 'f' + i, name: f.name, color: f.boss ? '#8a1c2a' : '#4a2a33', maxHp: f.hp, hp: f.hp,
+    res: f.boss ? 10 : 0, skills: f.skills, psv: f.psv, art: ART[key], boss: !!f.boss, slots: f.slots || 1,
+    spd: f.spd, rs: f.rs, stg: f.stg || [.5] });
 }
+// 스킬 패: 스킬1 세 장, 스킬2 두 장, 스킬3 한 장을 섞어 두고 두 장씩 손에 든다
+function buildDeck(u) {
+  const d = [];
+  u.skills.forEach((id, i) => { for (let k = 0; k < 3 - i; k++) d.push(id); });
+  for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+  return d;
+}
+function refillHand(u) { while (u.hand.length < 2) { if (!u.deck.length) u.deck = buildDeck(u); u.hand.push(u.deck.pop()); } }
 
 // 전투 전 인격 편성
 function showForm(id) {
@@ -1164,7 +1325,7 @@ function showForm(id) {
     const open = G.ids[k].includes(x.id), on = G.idSel[k] === x.id, p = PSV[x.psv];
     if (!open) return `<button class="fid lock" disabled><b>???</b>잠긴 인격 — 보상의 '인격 각성'으로 해방</button>`;
     return `<button class="fid ${on ? 'on' : ''}" data-h="${k}" data-i="${x.id}"><b>${x.name}<span class="hpd">체력 ${G.maxHp[k] + (x.hp || 0)}</span></b>
-      <span class="pn">◆ ${p.name}</span> — ${p.desc}<br>스킬: ${x.skills.map(s => SK[s].name).join(' · ')}</button>`;
+      <span class="pn">◆ ${p.name}</span> — ${p.desc}<br>스킬 패: ${x.skills.map((s, i) => `${SK[s].name}×${3 - i}`).join(' · ')}<br>수비: ${SK[x.def].name} (${DEF_NAME[SK[x.def].def]})</button>`;
   };
   app.innerHTML = `<div class="form"><h2 class="serif">인격 편성</h2><div class="sub">${BATTLES[id].title} — 출격할 인격을 고르세요</div>
     ${G.joined.map(k => `<div class="frow"><div class="fhd"><div class="fpt" style="--c:${HEROES[k].color}">${svgArt(identArt(k, curId(k)), true)}</div>${HEROES[k].name}</div>
@@ -1181,37 +1342,53 @@ function startBattle(id) {
 function beginBattle(id) {
   const def = BATTLES[id];
   B = { id, title: def.title, allies: G.joined.map((k, i) => makeUnit(k, 'ally', i)), foes: def.foes.map((k, i) => makeUnit(k, 'foe', i)),
-    turn: 0, actions: [], assign: {}, sel: 0, pending: null, busy: false, log: [], acted: new Set() };
+    turn: 0, actions: [], assign: {}, sel: 0, pending: null, busy: false, log: [], acted: new Set(),
+    pool: Object.fromEntries(Object.keys(AFF).map(k => [k, 0])), msg: '', reso: {}, preview: {} };
   app.onclick = battleClick;
   newTurn();
 }
 
+const canPick = a => a && a.alive && a.stag <= 0 && !a.panic;
 function newTurn() {
   B.turn++;
-  B.assign = {};
-  B.pending = null;
-  B.acted = new Set();
-  for (const u of [...B.allies, ...B.foes]) { const p = P(u); if (u.alive && p && p.start) p.start(u); }
+  B.assign = {}; B.pending = null; B.acted = new Set(); B.msg = ''; B.reso = {};
+  const all = [...B.allies, ...B.foes];
+  for (const u of all) { const p = P(u); if (u.alive && p && p.start) p.start(u); }
+  // 속도 주사위: 행동 칸마다 하나씩 굴린다 (신속 +, 속박 -)
+  for (const u of all) {
+    u.speeds = [];
+    if (!u.alive || u.stag > 0) continue;
+    const n = P(u) && P(u).slots ? P(u).slots(u) : u.slots;
+    for (let k = 0; k < n; k++) u.speeds.push(clamp(R(u.spd[0], u.spd[1]) + u.haste - u.bind, 1, 12));
+    u.haste = 0; u.bind = 0;
+  }
   planFoes();
-  B.sel = B.allies.findIndex(a => a.alive);
+  // 공황에 빠진 아군은 손에 든 스킬로 아무 적이나 친다
+  B.allies.forEach((a, ai) => {
+    if (!a.alive || !a.panic || a.stag > 0) return;
+    const live = B.foes.map((f, i) => i).filter(i => B.foes[i].alive);
+    if (live.length) B.assign[ai] = { skill: a.hand[0], src: 'h0', mode: 'direct', foe: pick(live) };
+  });
+  B.sel = B.allies.findIndex(canPick);
+  if (B.sel < 0) B.sel = 0;
   renderBattle();
 }
 
 function planFoes() {
   B.actions = [];
   const living = B.allies.filter(a => a.alive);
+  if (!living.length) return;
   B.foes.forEach((f, fi) => {
-    if (!f.alive) return;
-    const ns = P(f) && P(f).slots ? P(f).slots(f) : f.slots;
-    for (let s = 0; s < ns; s++) {
+    if (!f.alive || f.stag > 0) return;
+    f.speeds.forEach(sp => {
       const avail = f.skills.filter(id => !(f.cds[id] > 0));
       const special = avail.filter(id => SK[id].cd);
       const normal = avail.filter(id => !SK[id].cd);
       const id = special.length && Math.random() < 0.6 ? pick(special) : pick(normal.length ? normal : avail);
       if (SK[id].cd) f.cds[id] = SK[id].cd + 1;
       const t = Math.random() < 0.35 ? living.reduce((m, a) => (a.hp < m.hp ? a : m)) : pick(living);
-      B.actions.push({ foe: fi, skill: id, target: B.allies.indexOf(t) });
-    }
+      B.actions.push({ foe: fi, skill: id, target: B.allies.indexOf(t), speed: sp });
+    });
   });
 }
 
@@ -1224,7 +1401,47 @@ function pPow(u, sk, def) {
   const p = P(u);
   let v = p && p.power ? p.power(u, sk, def) : 0;
   if (sk.bleedScale && def) v += Math.min(8, def.bleed);
+  if (u.side === 'ally' && !sk.def && B.reso[u.uid]) v += B.reso[u.uid];
   return v;
+}
+// 내성 배율 (흐트러지면 모든 유형 ×2)
+const resOf = (u, type) => (u.stag > 0 ? 2 : (u.rs && type ? u.rs[type] : 1));
+function calcDmg(att, def, sk, power) {
+  const m = resOf(def, sk.type);
+  let d = Math.round(Math.max(0, power) * m * (def.vuln > 0 ? 1.3 : 1));
+  const dp = P(def);
+  if (dp && dp.taken) d = dp.taken(def, d, att);
+  return { d, m };
+}
+// 공명: 이번 턴 아군이 고른 공격 스킬 중 같은 속성이 2개 이상이면, 그 스킬들의 위력 + (개수-1, 최대 +3)
+function resonance() {
+  const by = {}, out = {};
+  B.allies.forEach((a, ai) => {
+    const as = B.assign[ai], sk = as && SK[as.skill];
+    if (!a.alive || !sk || sk.def || !sk.aff) return;
+    (by[sk.aff] = by[sk.aff] || []).push(a);
+  });
+  for (const k in by) if (by[k].length >= 2) by[k].forEach(u => { out[u.uid] = Math.min(3, by[k].length - 1); });
+  return out;
+}
+// 각성 자원
+function reserved(exceptAi) {
+  const r = {};
+  for (const k in B.assign) {
+    if (+k === exceptAi) continue;
+    const sk = SK[B.assign[k].skill];
+    if (sk.awk) for (const a in sk.awk) r[a] = (r[a] || 0) + sk.awk[a];
+  }
+  return r;
+}
+function canAfford(sk, ai) {
+  if (!sk.awk) return true;
+  const r = reserved(ai);
+  return Object.entries(sk.awk).every(([a, n]) => B.pool[a] - (r[a] || 0) >= n);
+}
+function gain(u, sk, n) { if (u.side === 'ally' && sk.aff && !sk.awk) B.pool[sk.aff] = Math.min(9, B.pool[sk.aff] + n); }
+function poolHtml() {
+  return `<span class="pool">${Object.entries(AFF).map(([k, a]) => `<span title="${a.name} 자원" style="--ac:${a.c}" class="${B.pool[k] ? '' : 'z'}"><i></i>${B.pool[k]}</span>`).join('')}</span>`;
 }
 const pBonus = (u, sk) => sk.bonus + (P(u) && P(u).bonus ? P(u).bonus(u, sk) : 0);
 const pFlip = (u, h) => { const p = P(u); if (p && p.flip) p.flip(u, h); };
@@ -1235,7 +1452,7 @@ function heal(u, n) {
   u.hp += v; fx(u, `+${v}`, 'heal'); refresh();
 }
 const headChance = u => clamp(0.5 + u.res / 100 + (P(u) && P(u).head ? P(u).head(u) : 0), 0.05, 0.95);
-const flip = u => Math.random() < headChance(u);
+const flip = u => { if (u.para > 0) { u.para--; return false; } return Math.random() < headChance(u); };
 const engagedBy = ai => { for (const k in B.assign) if (B.assign[k].mode === 'clash' && B.assign[k].act === ai) return +k; return null; };
 
 function rangeTxt(sk, u) {
@@ -1245,15 +1462,21 @@ function rangeTxt(sk, u) {
 }
 function effTxt(sk) {
   const a = [];
+  if (sk.def === 'guard') a.push('이번 턴 받는 피해를 위력만큼 막음');
+  if (sk.def === 'evade') a.push('나를 노린 공격과 합 — 이기면 피하고 상대 동전 파괴');
+  if (sk.def === 'counter') a.push('나를 노린 공격과 합 — 이기면 반격');
   if (sk.bleed) a.push(`출혈 ${sk.bleed}`);
   if (sk.burn) a.push(`화상 ${sk.burn}`);
+  if (sk.burnAll) a.push(`적 전원 화상 ${sk.burnAll}`);
   if (sk.vuln) a.push('취약');
-  if (sk.guard) a.push('방어');
+  if (sk.para) a.push(`마비 ${sk.para}`);
+  if (sk.bind) a.push(`속박 ${sk.bind}`);
+  if (sk.haste) a.push(`자신 신속 ${sk.haste}`);
   if (sk.gamble) a.push('뒷면이면 위력 -2');
   if (sk.bleedScale) a.push('대상 출혈만큼 위력 +');
   if (sk.detonate) a.push('적중 후 화상 폭발');
   if (sk.heal) a.push(`동료 전원 ${sk.heal} 회복`);
-  if (sk.cd) a.push(`재사용 ${sk.cd}턴`);
+  if (sk.teamGuard) a.push(`적중하면 아군 전원 방어 +${sk.teamGuard}`);
   return a.join(' · ');
 }
 
@@ -1276,46 +1499,60 @@ function infoHtml(u) {
 
 function chipHtml(a, ai) {
   const sk = SK[a.skill], f = B.foes[a.foe], t = B.allies[a.target], eb = engagedBy(ai);
-  const tip = `${sk.name} ${rangeTxt(sk, f)} → ${t ? t.name : '?'}${eb != null ? ` (합: ${B.allies[eb].name})` : ''}${effTxt(sk) ? ' · ' + effTxt(sk).replace(/<[^>]+>/g, '') : ''}`;
-  return `<div class="chip ${eb != null ? 'eng' : ''} ${B.pending ? 'tgt' : ''}" data-act="${ai}" title="${tip}">
-    <b>${sk.name}</b><span class="rng">${rangeTxt(sk, f)}</span> <span class="coins">${'●'.repeat(sk.coins)}</span>
-    <div class="to">→ ${t ? t.name : '?'}${eb != null ? ` · <span class="h">⚔ ${B.allies[eb].name}</span>` : ''}</div>
-    ${effTxt(sk) ? `<div class="eff">${effTxt(sk)}</div>` : ''}</div>`;
+  const me = B.allies[B.sel];
+  const ok = canPick(me) && (a.target === B.sel || me.speeds[0] > a.speed);
+  const tip = `속도 ${a.speed} · ${sk.name} [${TYPE[sk.type] || ''}·${sk.aff ? AFF[sk.aff].name : ''}] ${rangeTxt(sk, f)} → ${t ? t.name : '?'}${eb != null ? ` (합: ${B.allies[eb].name})` : ''}${effTxt(sk) ? ' · ' + effTxt(sk) : ''}`;
+  return `<div class="chip ${eb != null ? 'eng' : ''} ${B.pending ? (ok ? 'tgt' : 'no') : ''}" data-act="${ai}" title="${tip}" style="--ac:${sk.aff ? AFF[sk.aff].c : '#888'}">
+    <span class="csp">${a.speed}</span><b>${sk.name}</b><span class="rng">${rangeTxt(sk, f)}</span> <span class="coins">${'●'.repeat(sk.coins)}</span>
+    <div class="to">→ ${t ? t.name : '?'}</div>${effTxt(sk) ? `<div class="eff">${effTxt(sk)}</div>` : ''}</div>`;
 }
 
 function asgTxt(ai) {
   const u = B.allies[ai], a = B.assign[ai];
   if (!u.alive) return ['쓰러짐', ''];
+  if (u.stag > 0) return ['흐트러짐 — 행동 불가', 'bad'];
   if (!a) return ['대기 중', ''];
-  const sk = SK[a.skill];
+  const sk = SK[a.skill], rs = B.preview[u.uid] ? `<br><span class="rso">공명 +${B.preview[u.uid]}</span>` : '';
+  const pn = u.panic ? '공황 · ' : '';
   if (a.mode === 'guard') return [`🛡 ${sk.name}`, 'set'];
-  if (a.mode === 'clash') { const act = B.actions[a.act]; return [`⚔ ${sk.name}<br>↔ ${B.foes[act.foe].name}의 ${SK[act.skill].name}`, 'set']; }
-  return [`➜ ${sk.name}<br>${B.foes[a.foe].name} 직접 공격`, 'set'];
+  if (a.mode === 'clash') { const act = B.actions[a.act]; return [`${pn}${sk.def === 'evade' ? '↶' : '⚔'} ${sk.name}<br>↔ ${B.foes[act.foe].name}의 ${SK[act.skill].name}${rs}`, 'set']; }
+  return [`${pn}➜ ${sk.name}<br>${B.foes[a.foe].name} 일방 공격${rs}`, 'set'];
 }
 
+function skCard(u, id, src) {
+  const sk = SK[id];
+  if (!sk) return '';
+  const ac = sk.aff ? AFF[sk.aff].c : '#6a6370';
+  const asg = B.assign[B.sel];
+  const on = B.pending ? B.pending.src === src : !!(asg && asg.src === src);
+  const kind = sk.def ? DEF_NAME[sk.def] : TYPE[sk.type];
+  const dis = sk.awk && !canAfford(sk, B.sel);
+  const cost = sk.awk ? `<span class="cost">${Object.entries(sk.awk).map(([a, n]) => `<i style="--ac:${AFF[a].c}" title="${AFF[a].name}">${n}</i>`).join('')}</span>` : '';
+  const tag = src === 'awk' ? '각성' : src === 'def' ? '수비' : `스킬 ${u.skills.indexOf(id) + 1}`;
+  return `<button class="skill ${on ? 'on' : ''} ${src === 'awk' ? 'awk' : ''}" data-sk="${id}" data-src="${src}" ${dis ? 'disabled' : ''} style="--ac:${ac}">
+    <span class="tg">${tag}${sk.aff ? ` · <i class="af">${AFF[sk.aff].name}</i>` : ''}${cost}</span><b>${sk.name}</b>
+    <span><span class="g">${kind}</span> ${rangeTxt(sk, u)} ${'●'.repeat(sk.coins)}</span><br><span>${effTxt(sk) || '&nbsp;'}</span></button>`;
+}
 function actHtml() {
   if (B.busy) return `<div class="hint">전투 진행 중…</div>`;
   const u = B.allies[B.sel];
-  if (!u) return '';
-  const cur = B.pending || (B.assign[B.sel] && B.assign[B.sel].skill);
-  const btns = u.skills.map(id => {
-    const sk = SK[id], cd = u.cds[id] > 0 ? u.cds[id] - 0 : 0;
-    return `<button class="skill ${cur === id ? 'on' : ''}" data-sk="${id}" ${cd ? 'disabled' : ''}>
-      <b>${sk.name}</b><span><span class="g">${rangeTxt(sk, u)}</span> ${'●'.repeat(sk.coins)}${cd ? ` · ${cd}턴 후` : ''}</span><br><span>${effTxt(sk) || '&nbsp;'}</span></button>`;
-  }).join('');
-  const allSet = B.allies.every((a, i) => !a.alive || B.assign[i]);
-  const hint = B.pending
-    ? `<b class="h">${SK[B.pending].name}</b> — 목표 선택: 붉은 의도 칸 = 합 / 적 카드 = 직접 공격`
-    : `<b>${u.name}</b>의 스킬을 고르세요`;
-  const p = P(u);
-  return `<div class="hint">${hint}</div><div class="hint psv">[${u.idName}] ◆ <b>${p.name}</b> — ${p.desc}</div>${btns}<div class="sep"></div>
-    <button class="btn" id="bAuto">자동 배정</button>
+  const allSet = B.allies.every((a, i) => !canPick(a) || B.assign[i]);
+  const tail = `<div class="sep"></div><button class="btn" id="bAuto">자동 배정</button>
     <button class="btn main" id="bGo">${allSet ? '전투 개시' : '전투 개시 (대기 있음)'}</button>`;
+  if (!canPick(u)) return `<div class="hint">${B.msg || '고를 수 있는 아군이 없어요. 전투를 진행하세요.'}</div>${tail}`;
+  const p = B.pending;
+  const hint = B.msg ? `<b class="warn">${B.msg}</b>`
+    : p ? `<b class="h">${SK[p.id].name}</b> — ${SK[p.id].def ? '나를 노리는 적의 공격 칸을 눌러 맞서세요' : '적 머리 위 공격 칸 = 합 · 적 몸 = 일방 공격'}`
+    : `<b>${u.name}</b> · 속도 <b class="h">${u.speeds[0]}</b> — 스킬을 고르세요 <span class="dim">(나를 노리는 공격, 또는 나보다 느린 공격에만 합을 걸 수 있어요)</span>`;
+  const ps = P(u);
+  return `<div class="hint">${hint}</div><div class="hint psv">[${u.idName}] ◆ <b>${ps.name}</b> — ${ps.desc}</div>
+    ${skCard(u, u.hand[0], 'h0')}${skCard(u, u.hand[1], 'h1')}<div class="sep"></div>${skCard(u, u.def, 'def')}${skCard(u, u.awk, 'awk')}${tail}`;
 }
 
 function renderBattle() {
+  B.preview = B.busy ? B.reso : resonance();
   app.innerHTML = `<div class="battle">
-    <div class="top"><span>${B.title} · 턴 ${B.turn}</span>
+    <div class="top"><span>${B.title} · 턴 ${B.turn} ${poolHtml()}</span>
       <span><button class="sm" id="bHelp">도움말</button> <button class="sm" id="bFx">연출 ${fxOn ? 'ON' : 'OFF'}</button> <button class="sm" id="bSpeed">속도 ×${speedMul === 1 ? 1 : 2}</button></span></div>
     <div class="field"><div class="shk"><div class="fcam"><div class="ground"></div>
       ${B.allies.map((a, ai) => unitHtml(a, ai, B.allies.length)).join('')}
@@ -1334,30 +1571,38 @@ function unitHtml(u, i, n) {
   const span = Math.min(28, 12 * (n - 1)), x = n > 1 ? 36 - i * span / (n - 1) : 30;
   const back = n > 1 && i % 2 === 0;
   const pos = `left:${ally ? x : 100 - x}%;bottom:${back ? 27 : 4}%;z-index:${back ? 5 : 10}`;
-  let cls = `unit ${u.side} ${back ? 'back' : ''} ${u.alive ? '' : 'dead'}`, extra = '';
+  let cls = `unit ${u.side} ${back ? 'back' : ''} ${u.alive ? '' : 'dead'} ${u.stag > 0 ? 'stag' : ''}`, extra = '';
   if (ally) {
     if (B.sel === i && !B.busy) cls += ' sel';
     const [t, c] = asgTxt(i);
     extra = `<div class="asg ${c}">${t}</div>`;
   } else if (B.pending) cls += ' tgt';
   const intents = ally ? '' : `<div class="intents">${B.actions.map((a, ai) => (a.foe === i ? chipHtml(a, ai) : '')).join('')}</div>`;
+  const die = ally && u.alive && u.speeds.length && !B.busy ? `<div class="spd" title="속도">${u.speeds[0]}</div>` : '';
   return `<div class="${cls}" id="${u.uid}" ${ally ? 'data-ally' : 'data-foe'}="${i}" style="${pos}">
-    ${intents}<div class="spr">${u.art ? figArt(u.art) : `<div class="pt serif" style="--c:${u.color};width:100%;height:100%;font-size:40px">${u.name[0]}</div>`}</div>
+    ${intents}<div class="spr">${die}${u.art ? figArt(u.art) : `<div class="pt serif" style="--c:${u.color};width:100%;height:100%;font-size:40px">${u.name[0]}</div>`}</div>
     <div class="info">${fieldInfo(u)}</div>${extra}</div>`;
 }
 function fieldInfo(u) {
   const pct = (Math.max(0, u.hp) / u.maxHp) * 100;
   const st = [];
-  if (u.bleed) st.push(`<span class="st bleed">출혈 ${u.bleed}</span>`);
-  if (u.burn) st.push(`<span class="st burn">화상 ${u.burn}</span>`);
-  if (u.vuln) st.push(`<span class="st vuln">취약</span>`);
+  if (u.stag > 0) st.push(`<span class="st stg" title="모든 피해 ×2 · 행동 불가">흐트러짐</span>`);
+  if (u.panic) st.push(`<span class="st pan" title="결의가 바닥나 제멋대로 움직임">공황</span>`);
+  if (u.bleed) st.push(`<span class="st bleed" title="공격 동전마다 피해 ${u.bleed} (남은 ${u.bleedC || 2}회)">출혈 ${u.bleed}·${u.bleedC || 2}</span>`);
+  if (u.burn) st.push(`<span class="st burn" title="턴 끝에 피해 ${u.burn} (남은 ${u.burnC || 2}회)">화상 ${u.burn}·${u.burnC || 2}</span>`);
+  if (u.vuln) st.push(`<span class="st vuln" title="받는 피해 +30%">취약</span>`);
   if (u.guard) st.push(`<span class="st guard">방어 ${u.guard}</span>`);
+  if (u.para) st.push(`<span class="st para" title="다음 동전 ${u.para}개가 뒷면으로 고정">마비 ${u.para}</span>`);
+  if (u.bind) st.push(`<span class="st bind" title="다음 턴 속도 -${u.bind}">속박 ${u.bind}</span>`);
+  if (u.haste) st.push(`<span class="st haste" title="다음 턴 속도 +${u.haste}">신속 ${u.haste}</span>`);
   const rc = u.res > 0 ? 'pos' : u.res < 0 ? 'neg' : '';
   const p = P(u);
   const pv = p ? `<div class="pv" title="${p.name}: ${p.desc}">◆ ${p.name}${p.stk && u.stk ? ` · <span class="k">${p.stk} ${u.stk}</span>` : ''}</div>` : '';
+  const ticks = u.stg.slice(u.stgIdx).map(t => `<b class="tk" style="left:${t * 100}%"></b>`).join('');
+  const rsr = ['slash', 'pierce', 'blunt'].map(t => { const v = resOf(u, t); return `<span class="${v >= 1.5 ? 'w' : v < 1 ? 'r' : ''}" title="${TYPE[t]} ${RES_NAME(v)} ×${v}">${TYPE[t][0]}</span>`; }).join('');
   return `<div class="nm" title="${u.idName || ''}">${u.name}${u.boss ? '<span class="boss">BOSS</span>' : ''}</div>${pv}
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="sub"><span>${Math.max(0, u.hp)}/${u.maxHp}</span><span class="res ${rc}" title="앞면 확률 ${Math.round(headChance(u) * 100)}%">결의 ${u.res > 0 ? '+' : ''}${u.res}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i>${ticks}</div>
+    <div class="sub"><span>${Math.max(0, u.hp)}/${u.maxHp}</span><span class="rsr">${rsr}</span><span class="res ${rc}" title="결의 — 앞면 확률 ${Math.round(headChance(u) * 100)}%">${u.res > 0 ? '+' : ''}${u.res}</span></div>
     ${st.length ? `<div class="sts">${st.join('')}</div>` : ''}`;
 }
 
@@ -1367,6 +1612,7 @@ function refresh() {
     if (!el) continue;
     el.querySelector('.info').innerHTML = fieldInfo(u);
     el.classList.toggle('dead', !u.alive);
+    el.classList.toggle('stag', u.alive && u.stag > 0);
   }
   stSync();
 }
@@ -1525,7 +1771,7 @@ async function stImpact(t = 65, frame = true) {
   await sleep(t);
   if (ST) ST.el.classList.remove('ifr');
 }
-function stShake() { if (!ST) return; const el = ST.el; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+function stShake(heavy) { if (!ST) return; const el = ST.el; el.classList.remove('shake', 'shake2'); void el.offsetWidth; el.classList.add(heavy ? 'shake2' : 'shake'); }
 function particles(n, a0, a1) {
   let h = '';
   for (let i = 0; i < n; i++) {
@@ -1561,16 +1807,29 @@ function stPower(s, p, cls = '') {
   const e = $st('stP' + s); if (!e) return;
   e.textContent = p; e.className = 'pw'; void e.offsetWidth; e.className = 'pw show ' + cls;
 }
-function stHit(s, d) {
+function stHit(s, d, type = 'slash', m = 1, blocked = false) {
   const e = stF(s); if (!e) return;
   const spr = e.querySelector('.spr');
   spr.classList.remove('hurt'); void spr.offsetWidth; spr.classList.add('hurt');
-  const sl = document.createElement('div');
-  sl.className = 'slash'; sl.style.setProperty('--a', (R(15, 40) * (s === 'L' ? 1 : -1)) + 'deg');
-  spr.appendChild(sl); setTimeout(() => sl.remove(), ms(600));
+  const add = (cls, css) => { const x = document.createElement('div'); x.className = cls; if (css) x.style.cssText = css; spr.appendChild(x); setTimeout(() => x.remove(), ms(650)); };
+  if (type === 'pierce') { add('thr', `--d:${s === 'L' ? -1 : 1}`); add('ring'); }
+  else if (type === 'blunt') { add('shock'); add('shock s2'); }
+  else add('slash', `--a:${R(15, 40) * (s === 'L' ? 1 : -1)}deg`);
+  if (blocked) add('shield');
   const dm = document.createElement('div');
-  dm.className = 'dmg'; dm.textContent = '-' + d;
+  dm.className = 'dmg' + (m >= 1.5 ? ' weak' : m < 1 ? ' resist' : '');
+  dm.innerHTML = (m !== 1 ? `<small>${RES_NAME(m)}</small>` : '') + '-' + d;
   e.appendChild(dm); setTimeout(() => dm.remove(), ms(1000));
+}
+// 스킬 이름 컷인: 공격하는 쪽에서 속성 색 띠가 밀려 들어온다
+function stCut(s, sk) {
+  if (!ST) return;
+  const c = document.createElement('div');
+  c.className = 'fcut ' + s;
+  c.style.setProperty('--ac', sk.aff ? AFF[sk.aff].c : '#9a94a0');
+  c.innerHTML = `<span class="ty">${sk.def ? DEF_NAME[sk.def] : (TYPE[sk.type] || '')}${sk.aff ? ' · ' + AFF[sk.aff].name : ''}</span><b>${sk.name}</b>${sk.awk ? '<span class="aw">각성</span>' : ''}`;
+  ST.el.appendChild(c);
+  setTimeout(() => c.remove(), ms(1150));
 }
 async function stBanner(text, cls, t = 700) {
   const b = $st('stBan'); if (!b) return;
@@ -1579,20 +1838,20 @@ async function stBanner(text, cls, t = 700) {
 }
 
 /* ---------- 전투 입력 ---------- */
-function firstAttackSkill(u) { return u.skills.find(id => !(u.cds[id] > 0) && !SK[id].guard); }
+function firstAttackSkill(u) { return u.hand[0]; }
 function currentSkill() {
   const u = B.allies[B.sel];
-  if (!u || !u.alive) return null;
+  if (!canPick(u)) return null;
   if (B.pending) return B.pending;
   const a = B.assign[B.sel];
-  if (a && !SK[a.skill].guard) return a.skill;
-  return firstAttackSkill(u);
+  if (a && a.mode !== 'guard') return { id: a.skill, src: a.src };
+  return { id: u.hand[0], src: 'h0' };
 }
 function advanceSel() {
   const n = B.allies.length;
   for (let k = 1; k <= n; k++) {
     const i = (B.sel + k) % n;
-    if (B.allies[i].alive && !B.assign[i]) { B.sel = i; return; }
+    if (canPick(B.allies[i]) && !B.assign[i]) { B.sel = i; return; }
   }
 }
 
@@ -1605,50 +1864,61 @@ function battleClick(e) {
   if (el.id === 'bFx') { fxOn = !fxOn; try { localStorage.setItem('embers-fx', fxOn ? '1' : '0'); } catch (e) {} return renderBattle(); }
   if (el.id === 'bAuto') { autoAssign(); return renderBattle(); }
   if (el.id === 'bGo') return runTurn();
+  B.msg = '';
   if (el.dataset.ally != null) {
-    const i = +el.dataset.ally;
-    if (B.allies[i].alive) { B.sel = i; B.pending = null; }
+    const i = +el.dataset.ally, a = B.allies[i];
+    if (!a.alive) return;
+    if (a.stag > 0) B.msg = `${a.name}은(는) 흐트러져서 이번 턴에 움직일 수 없어요.`;
+    else if (a.panic) B.msg = `${a.name}은(는) 공황 상태라 제멋대로 움직여요.`;
+    else { B.sel = i; B.pending = null; }
     return renderBattle();
   }
   if (el.dataset.sk) {
-    const id = el.dataset.sk;
-    if (SK[id].guard) { B.assign[B.sel] = { skill: id, mode: 'guard' }; B.pending = null; advanceSel(); }
-    else B.pending = id;
+    const id = el.dataset.sk, src = el.dataset.src, sk = SK[id];
+    if (sk.awk && !canAfford(sk, B.sel)) { B.msg = '각성에 필요한 속성 자원이 모자라요. 같은 속성 스킬을 쓰고 합에서 이기면 쌓여요.'; return renderBattle(); }
+    if (sk.def === 'guard') { B.assign[B.sel] = { skill: id, src, mode: 'guard' }; B.pending = null; advanceSel(); }
+    else B.pending = { id, src };
     return renderBattle();
   }
   if (el.dataset.act != null) {
-    const sk = currentSkill(); if (!sk) return;
-    const ai = +el.dataset.act;
+    const p = currentSkill(); if (!p) return;
+    const ai = +el.dataset.act, act = B.actions[ai], u = B.allies[B.sel], sk = SK[p.id];
+    if (sk.def === 'guard') return;
+    if (sk.def && act.target !== B.sel) { B.msg = `${DEF_NAME[sk.def]}은(는) ${u.name}을(를) 노리는 공격에만 쓸 수 있어요.`; return renderBattle(); }
+    if (act.target !== B.sel && u.speeds[0] <= act.speed) { B.msg = `속도가 모자라 가로챌 수 없어요 (${u.name} ${u.speeds[0]} ≤ 적 ${act.speed}).`; return renderBattle(); }
     const prev = engagedBy(ai);
     if (prev != null && prev !== B.sel) delete B.assign[prev];
-    B.assign[B.sel] = { skill: sk, mode: 'clash', act: ai };
+    B.assign[B.sel] = { skill: p.id, src: p.src, mode: 'clash', act: ai };
     B.pending = null; advanceSel();
     return renderBattle();
   }
   if (el.dataset.foe != null) {
     const fi = +el.dataset.foe;
     if (!B.foes[fi].alive) return;
-    const sk = currentSkill(); if (!sk) return;
-    B.assign[B.sel] = { skill: sk, mode: 'direct', foe: fi };
+    const p = currentSkill(); if (!p) return;
+    const sk = SK[p.id];
+    if (sk.def) { B.msg = `${DEF_NAME[sk.def]}은(는) 적 머리 위의 공격 칸을 눌러 맞서야 해요.`; return renderBattle(); }
+    B.assign[B.sel] = { skill: p.id, src: p.src, mode: 'direct', foe: fi };
     B.pending = null; advanceSel();
     return renderBattle();
   }
 }
 
 function autoAssign() {
+  const maxP = id => { const k = SK[id]; return k.base + k.bonus * k.coins; };
   B.allies.forEach((a, ai) => {
-    if (!a.alive || B.assign[ai]) return;
-    const sks = a.skills.filter(id => !(a.cds[id] > 0) && !SK[id].guard);
-    // 재사용 대기가 있는 강한 스킬을 쓸 수 있으면 우선
-    const sk = sks.find(id => SK[id].cd) || pick(sks);
-    const free = B.actions.map((x, i) => i).filter(i => engagedBy(i) == null);
+    if (!canPick(a) || B.assign[ai]) return;
+    const src = maxP(a.hand[1]) > maxP(a.hand[0]) ? 'h1' : 'h0', id = a.hand[src === 'h1' ? 1 : 0];
+    const free = B.actions.map((x, i) => i).filter(i => engagedBy(i) == null && B.foes[B.actions[i].foe].alive);
     const mine = free.filter(i => B.actions[i].target === ai);
-    const c = mine.length ? mine[0] : free[0];
-    if (c != null) B.assign[ai] = { skill: sk, mode: 'clash', act: c };
+    const steal = free.filter(i => a.speeds[0] > B.actions[i].speed);
+    const c = mine.length ? mine[0] : steal.length ? steal[0] : null;
+    if (c != null) B.assign[ai] = { skill: id, src, mode: 'clash', act: c };
     else {
       const alive = B.foes.map((f, i) => i).filter(i => B.foes[i].alive);
+      if (!alive.length) return;
       const fi = alive.reduce((m, i) => (B.foes[i].hp < B.foes[m].hp ? i : m));
-      B.assign[ai] = { skill: sk, mode: 'direct', foe: fi };
+      B.assign[ai] = { skill: id, src, mode: 'direct', foe: fi };
     }
   });
 }
@@ -1681,19 +1951,36 @@ function hurt(u, d) {
     const mates = u.side === 'ally' ? B.allies : B.foes;
     mates.forEach(m => { if (m.alive) m.res = clamp(m.res - 8, -45, 45); });
     mates.forEach(m => { const p = P(m); if (m.alive && p && p.mateDown) p.mateDown(m, u); });
-  }
+  } else checkStagger(u);
   refresh();
 }
-
-async function bleedTick(u) {
-  if (u.bleed > 0 && u.alive) {
-    const d = u.bleed;
-    u.bleed--;
-    log(`${u.name} 출혈 피해 ${d}`);
-    hurt(u, d);
-    await sleep(300);
-  }
+// 체력이 흐트러짐 눈금 아래로 떨어지면: 이번 턴 남은 행동 취소, 다음 턴 행동 불가, 모든 피해 ×2
+function checkStagger(u) {
+  let hit = false;
+  while (u.stgIdx < u.stg.length && u.hp <= u.maxHp * u.stg[u.stgIdx]) { u.stgIdx++; hit = true; }
+  if (!hit) return;
+  u.stag = 2; u.justStag = true; u.guard = 0;
+  log(`<b>${u.name}</b> 흐트러짐! <span style="color:var(--dim)">(받는 피해 ×2 · 다음 턴 행동 불가)</span>`);
+  if (!stSideOf(u)) fx(u, '흐트러짐!', 'info');
 }
+function bleedCoin(u) {
+  if (!(u.bleed > 0) || !u.alive) return;
+  if (!u.bleedC) u.bleedC = 2;
+  const d = u.bleed;
+  u.bleedC--;
+  if (u.bleedC <= 0) { u.bleed = 0; u.bleedC = 0; }
+  if (stSideOf(u)) fx(u, `출혈 -${d}`, 'bleedf');
+  hurt(u, d);
+}
+function applyStatus(att, def, sk) {
+  if (sk.bleed) { def.bleed += sk.bleed; def.bleedC = Math.max(def.bleedC + 1, 2); }
+  if (sk.burn) { def.burn += sk.burn; def.burnC = Math.max(def.burnC + 1, 2); }
+  if (sk.vuln) def.vuln = Math.max(def.vuln, 2);
+  if (sk.para) def.para += sk.para;
+  if (sk.bind) def.bind += sk.bind;
+}
+
+async function bleedTick() {}
 
 function coinRow(faces, total) {
   let s = faces.map(h => (h ? '<span class="h">●</span>' : '<span class="tl">○</span>')).join('');
@@ -1707,84 +1994,86 @@ function sideHtml(u, sk, power, faces, total, win) {
 function drawPanel(html) { const el = document.getElementById('clash'); if (el) el.innerHTML = `<div class="cl">${html}</div>`; }
 
 // 남은 동전 수만큼 공격 (연출 무대가 열려 있으면 돌진·베기 연출)
+// 남은 동전 수만큼 공격 (연출이 켜져 있으면 전장 위에서 파고들며 연타)
 async function strike(att, sk, def, coins) {
   let power = sk.base + pb(att) + pPow(att, sk, def);
   const faces = [];
   let landed = false;
-  const ap = P(att), dp = P(def);
+  const ap = P(att);
   const s = stSideOf(att), ds = stSideOf(def), onStage = s && ds;
-  if (onStage) { stCoins(s, coins, []); stFig(s, 'win'); stFig(s, 'lose', false); stFront(s); }
+  if (onStage) { stCoins(s, coins, []); stFig(s, 'win'); stFig(s, 'lose', false); stFront(s); stCut(s, sk); await sleep(240); }
+  if (sk.haste) att.haste += sk.haste;
   for (let i = 0; i < coins; i++) {
     if (!def.alive || !att.alive) break;
+    if (att.bleed > 0) { bleedCoin(att); await sleep(onStage ? 200 : 120); if (!att.alive) break; }
     const h = flip(att); faces.push(h); pFlip(att, h);
     power += h ? pBonus(att, sk) : (sk.gamble ? -2 : 0);
-    let d = Math.max(0, power);
-    if (def.vuln > 0) d = Math.round(d * 1.3);
-    if (dp && dp.taken) d = dp.taken(def, d, att);
+    let { d, m } = calcDmg(att, def, sk, power);
     let ab = 0;
     if (def.guard > 0) {
       ab = Math.min(def.guard, d);
       def.guard -= ab; d -= ab;
       if (ab) fx(def, `막음 ${ab}`, 'guard');
     }
+    const last = i === coins - 1;
     if (onStage) {
-      const last = i === coins - 1;
       const xd = ST.x[ds];
-      // 상대의 현재 위치까지 파고드는 거리
       const reach = 1 + (ST.gap[ds] / ST.gap[s]) * (1 - xd) - .08;
       const pan = (ds === 'L' ? 1 : -1) * ST.gap[ds] * (1 - xd) * .45;
       stCoins(s, coins, faces);
       stPower(s, Math.max(0, power), 'win');
       stGhost(s);
-      stPose(s, { x: reach, r: i % 2 ? -10 : 14, sc: 1.07, y: i % 2 ? 2 : -2, t: 95, ease: EASE_IN });
+      const heavy = sk.type === 'blunt';
+      stPose(s, { x: reach, r: heavy ? (i % 2 ? 4 : 20) : (i % 2 ? -10 : 14), sc: 1.07, y: i % 2 ? 2 : -2, t: heavy ? 120 : 95, ease: EASE_IN });
       stCam(last ? 1.24 : 1.14, pan, 120, EASE_IN);
-      await sleep(95);
-      stHit(ds, d, ab); stBurst(ds); stShake();
+      await sleep(heavy ? 120 : 95);
+      stHit(ds, d, sk.type, m, !!ab);
+      stBurst(ds); stShake(heavy);
       hurt(def, d);
       landed = true;
-      const finisher = last || !def.alive;
+      const finisher = last || !def.alive || def.justStag;
       if (finisher) {
         stRad();
         await stImpact(80);
-        const fly = Math.max(-.65, xd - .6);
+        const fly = Math.max(-.65, xd - (heavy ? .75 : .6));
         stPose(ds, { x: fly, r: -18, y: -5, sc: .97, t: 420, ease: 'cubic-bezier(.05,.9,.25,1)' });
         stPose(s, { x: reach + .14, r: 18, sc: 1.08, y: 1, t: 220 });
         stCam(1.06, pan * .3, 650, 'cubic-bezier(.2,.7,.2,1)');
       } else {
         await stImpact(50, false);
-        stPose(ds, { x: Math.max(-.65, xd - .16), r: -6, y: 0, t: 170 });
+        stPose(ds, { x: Math.max(-.65, xd - (heavy ? .22 : .16)), r: -6, y: 0, t: 170 });
       }
+      if (def.justStag) { def.justStag = false; stBanner(`${def.name} 흐트러짐!`, def.side === 'ally' ? 'foe' : 'ally', 0); }
       if (ap && ap.hit && def.alive) { ap.hit(att, def, sk); refresh(); }
       await sleep(finisher ? 420 : 200);
       if (!finisher) { stPose(s, { x: reach - .14, r: 2, sc: 1.03, t: 130 }); await sleep(110); }
     } else {
       const left = att.side === 'ally';
+      const tag = m >= 1.5 ? ` <span style="color:#ffb03a">${RES_NAME(m)}</span>` : m < 1 ? ` <span style="color:#9cc0ff">${RES_NAME(m)}</span>` : '';
       drawPanel(left
-        ? `${sideHtml(att, sk, Math.max(0, power), faces, coins, true)}<div class="vs">공격<br>${i + 1}/${coins}</div><div class="side"><div class="n">대상</div><div class="s">${def.name}</div><div class="p" style="color:#ff6a6a">-${d}</div></div>`
-        : `<div class="side"><div class="n">대상</div><div class="s">${def.name}</div><div class="p" style="color:#ff6a6a">-${d}</div></div><div class="vs">공격<br>${i + 1}/${coins}</div>${sideHtml(att, sk, Math.max(0, power), faces, coins, true)}`);
+        ? `${sideHtml(att, sk, Math.max(0, power), faces, coins, true)}<div class="vs">공격<br>${i + 1}/${coins}</div><div class="side"><div class="n">대상</div><div class="s">${def.name}</div><div class="p" style="color:#ff6a6a">-${d}${tag}</div></div>`
+        : `<div class="side"><div class="n">대상</div><div class="s">${def.name}</div><div class="p" style="color:#ff6a6a">-${d}${tag}</div></div><div class="vs">공격<br>${i + 1}/${coins}</div>${sideHtml(att, sk, Math.max(0, power), faces, coins, true)}`);
       lunge(att);
       hurt(def, d);
+      def.justStag = false;
       landed = true;
       if (ap && ap.hit && def.alive) { ap.hit(att, def, sk); refresh(); }
       await sleep(430);
     }
     if (!def.alive) { att.res = clamp(att.res + 10, -45, 45); if (ap && ap.kill) ap.kill(att); refresh(); }
   }
-  if (landed && def.alive) {
-    if (sk.bleed) def.bleed += sk.bleed;
-    if (sk.burn) def.burn += sk.burn;
-    if (sk.vuln) def.vuln = Math.max(def.vuln, 2);
-    refresh();
-  }
+  if (landed && def.alive) { applyStatus(att, def, sk); refresh(); }
   if (landed && sk.detonate && def.alive && def.burn > 0) {
     const d2 = def.burn * 2;
-    def.burn = 0;
+    def.burn = 0; def.burnC = 0;
     log(`${def.name}의 화상이 폭발! 피해 ${d2}`);
-    if (onStage) { stHit(ds, d2, 0); stBurst(ds); stRad(); stShake(); await stImpact(70); }
+    if (onStage) { stHit(ds, d2, 'blunt', 1); stBurst(ds); stRad(); stShake(true); await stImpact(70); }
     hurt(def, d2);
+    def.justStag = false;
     await sleep(350);
   }
   if (landed && sk.heal) matesOf(att).forEach(m => heal(m, sk.heal));
+  if (landed && sk.teamGuard) matesOf(att).forEach(m => { if (m.alive) { m.guard += sk.teamGuard; fx(m, `방어 +${sk.teamGuard}`, 'guard'); } });
   if (landed && ap && ap.after) { ap.after(att); refresh(); }
   if (onStage && !def.alive) {
     stFig(ds, 'lose', false); stFig(ds, 'down');
@@ -1793,33 +2082,48 @@ async function strike(att, sk, def, coins) {
   }
 }
 
+function useSkill(u, sk) {
+  gain(u, sk, 1);
+  if (sk.burnAll) foesOf(u).forEach(f => { if (f.alive) { f.burn += sk.burnAll; f.burnC = Math.max(f.burnC + 1, 2); } });
+  if (sk.awk) log(`<b class="h">각성</b> — ${u.name}의 <b>${sk.name}</b>!`);
+}
 async function oneSided(att, sk, def) {
   B.acted.add(att.uid);
-  await bleedTick(att);
   if (!att.alive || !def.alive) return;
+  useSkill(att, sk);
   log(`${att.name}의 <b>${sk.name}</b> → ${def.name} <span style="color:var(--dim)">(일방 공격)</span>`);
   if (fxOn) {
     const ally = att.side === 'ally' ? att : def, foe = att.side === 'ally' ? def : att;
-    stOpen(ally, foe, att === ally ? sk : null, att === foe ? sk : null, '');
-    await sleep(420);
+    stOpen(ally, foe, att === ally ? sk : null, att === foe ? sk : null);
+    await sleep(380);
     const as = stSideOf(att), ds = stSideOf(def);
     stPose(as, { x: .3, r: 6, t: 380 }); stPose(ds, { x: .15, r: -3, t: 380 });
     stCam(1.06, 0, 500);
-    stBanner(att.side === 'ally' ? `${att.name}의 일방 공격` : `${def.name} 무방비!`, att.side === 'ally' ? 'ally' : 'foe');
-    await sleep(500);
+    stBanner(def.stag > 0 ? `${def.name} 흐트러짐 — 무방비!` : att.side === 'ally' ? `${att.name}의 일방 공격` : `${def.name} 무방비!`, att.side === 'ally' ? 'ally' : 'foe');
+    await sleep(460);
   }
+  refresh();
   await strike(att, sk, def, sk.coins);
   if (fxOn) { await sleep(250); await stClose(); }
+}
+async function foeAct(act) {
+  const f = B.foes[act.foe];
+  if (!f.alive || f.stag > 0) return;
+  let t = B.allies[act.target];
+  if (!t || !t.alive) t = pick(B.allies.filter(a => a.alive));
+  if (!t) return;
+  await oneSided(f, SK[act.skill], t);
 }
 
 async function clash(ally, ask, foe, fsk) {
   B.acted.add(ally.uid);
-  await bleedTick(ally);
-  await bleedTick(foe);
   if (!ally.alive || !foe.alive) return;
-  log(`<b class="h">합</b> — ${ally.name}의 ${ask.name} ↔ ${foe.name}의 ${fsk.name}`);
+  const evade = ask.def === 'evade';
+  useSkill(ally, ask);
+  log(`<b class="h">합</b> — ${ally.name}의 ${ask.name}${evade ? ' (회피)' : ask.def === 'counter' ? ' (반격)' : ''} ↔ ${foe.name}의 ${fsk.name}`);
+  refresh();
   if (fxOn) {
-    stOpen(ally, foe, ask, fsk, 'VS'); await sleep(480);
+    stOpen(ally, foe, ask, fsk); await sleep(420);
     stPose('L', { x: .45, r: 4, t: 380 }); stPose('R', { x: .45, r: 4, t: 380 });
     stCam(1.06, 0, 500); await sleep(220);
   }
@@ -1830,38 +2134,50 @@ async function clash(ally, ask, foe, fsk) {
     const r = ar.p > fr.p ? 'a' : fr.p > ar.p ? 'f' : 't';
     if (fxOn && ST) {
       $st('stRnd').textContent = `합 ${n}`;
-      // 1) 자세 잡기 + 동전 던지기
+      // 1) 자세 + 동전 던지기
       stCoins('L', ac, [], true); stCoins('R', fc, [], true);
-      stPose('L', { x: .5, r: 3, sc: 1, y: 1, t: 220 }); stPose('R', { x: .5, r: 3, sc: 1, y: 1, t: 220 });
+      stPose('L', { x: .5, r: 3, y: 1, t: 220 }); stPose('R', { x: .5, r: 3, y: 1, t: 220 });
       stCam(1.06, 0, 240);
       await sleep(300);
       stCoins('L', ac, ar.faces); stCoins('R', fc, fr.faces);
       stPower('L', ar.p); stPower('R', fr.p);
       await sleep(130);
-      // 2) 양쪽이 중앙으로 돌진
+      // 2) 돌진
       stGhost('L'); stGhost('R');
-      stPose('L', { x: 1, r: 10, sc: 1.05, y: -1, t: 105, ease: EASE_IN });
-      stPose('R', { x: 1, r: 10, sc: 1.05, y: -1, t: 105, ease: EASE_IN });
-      stCam(1.18, 0, 110, EASE_IN);
-      await sleep(105);
-      // 3) 충돌: 불꽃 + 집중선 + 히트스톱
-      stSpark(); stRad(); stShake();
-      await stImpact(n === 1 ? 75 : 55);
-      // 4) 밀려남
-      if (r === 't') {
-        $st('stRnd').textContent = `합 ${n} · 동점`;
-        stPose('L', { x: .55, r: -6, t: 240 }); stPose('R', { x: .55, r: -6, t: 240 });
+      if (evade && r === 'a') {
+        // 회피: 적이 헛치고 나는 옆으로 빠진다
+        stPose('R', { x: 1.25, r: 16, sc: 1.05, y: -1, t: 120, ease: EASE_IN });
+        stPose('L', { x: .35, r: -10, y: -9, t: 120 });
+        stCam(1.14, 0, 120, EASE_IN);
+        await sleep(120);
+        fx(ally, '회피', 'info');
+        stPower('L', ar.p, 'win'); stPower('R', fr.p, 'lose');
+        stPose('R', { x: .3, r: -10, y: 1, t: 280 });
+        stPose('L', { x: .7, r: 8, y: 0, t: 220 });
       } else {
-        const w = r === 'a' ? 'L' : 'R', l = r === 'a' ? 'R' : 'L';
-        stPower(w, r === 'a' ? ar.p : fr.p, 'win'); stPower(l, r === 'a' ? fr.p : ar.p, 'lose');
-        stFront(w);
-        stPose(w, { x: 1.12, r: 14, sc: 1.07, y: 0, t: 140 });
-        stPose(l, { x: .3, r: -10, sc: .98, y: 1, t: 280 });
+        stPose('L', { x: 1, r: 10, sc: 1.05, y: -1, t: 105, ease: EASE_IN });
+        stPose('R', { x: 1, r: 10, sc: 1.05, y: -1, t: 105, ease: EASE_IN });
+        stCam(1.18, 0, 110, EASE_IN);
+        await sleep(105);
+        // 3) 충돌
+        stSpark(); stRad(); stShake();
+        await stImpact(n === 1 ? 75 : 55);
+        // 4) 밀려남
+        if (r === 't') {
+          $st('stRnd').textContent = `합 ${n} · 동점`;
+          stPose('L', { x: .55, r: -6, t: 240 }); stPose('R', { x: .55, r: -6, t: 240 });
+        } else {
+          const w = r === 'a' ? 'L' : 'R', l = r === 'a' ? 'R' : 'L';
+          stPower(w, r === 'a' ? ar.p : fr.p, 'win'); stPower(l, r === 'a' ? fr.p : ar.p, 'lose');
+          stFront(w);
+          stPose(w, { x: 1.12, r: 14, sc: 1.07, y: 0, t: 140 });
+          stPose(l, { x: .3, r: -10, sc: .98, y: 1, t: 280 });
+        }
       }
       stCam(1.09, 0, 320);
       await sleep(260);
       if (r === 'a') stCoins('R', fc - 1, []);
-      if (r === 'f') stCoins('L', ac - 1, []);
+      if (r === 'f') stCoins('L', evade ? 0 : ac - 1, []);
       await sleep(220);
     } else {
       drawPanel(`${sideHtml(ally, ask, ar.p, ar.faces, ask.coins, r === 'a')}
@@ -1870,15 +2186,17 @@ async function clash(ally, ask, foe, fsk) {
       await sleep(650);
     }
     if (r === 'a') fc--;
-    if (r === 'f') ac--;
+    if (r === 'f') ac = evade ? 0 : ac - 1;   // 회피는 한 번 지면 깨진다
   }
   const allyWon = ac > 0;
+  const swing = Math.min(10, 4 + n);
   if (allyWon) {
-    ally.res = clamp(ally.res + 5, -45, 45); foe.res = clamp(foe.res - 5, -45, 45);
-    fx(ally, '합 승리', 'info'); refresh();
-    log(`${ally.name} 합 승리! (${n}회 · 결의 +5)`);
+    ally.res = clamp(ally.res + swing, -45, 45); foe.res = clamp(foe.res - 5, -45, 45);
+    gain(ally, ask, 1);
+    fx(ally, evade ? '회피 성공' : '합 승리', 'info'); refresh();
+    log(`${ally.name} ${evade ? '회피 성공' : '합 승리'}! (${n}회 · 결의 +${swing})`);
   } else {
-    foe.res = clamp(foe.res + 5, -45, 45); ally.res = clamp(ally.res - 5, -45, 45);
+    foe.res = clamp(foe.res + swing, -45, 45); ally.res = clamp(ally.res - 5, -45, 45);
     fx(foe, '합 승리', 'info'); refresh();
     log(`${foe.name} 합 승리… (${ally.name} 결의 -5)`);
   }
@@ -1894,27 +2212,31 @@ async function clash(ally, ask, foe, fsk) {
     stPose(allyWon ? 'L' : 'R', { x: .55, r: 6, t: 260 });
     stPose(allyWon ? 'R' : 'L', { x: .25, r: -8, y: 1, t: 260 });
     stCam(1.04, 0, 400);
-    await stBanner(`${allyWon ? ally.name : foe.name} 합 승리!`, allyWon ? 'ally' : 'foe', 800);
+    await stBanner(`${allyWon ? ally.name : foe.name} ${allyWon && evade ? '회피 성공!' : '합 승리!'}`, allyWon ? 'ally' : 'foe', 800);
   } else await sleep(250);
-  if (allyWon) await strike(ally, ask, foe, ac);
+  if (allyWon) { if (!evade) await strike(ally, ask, foe, ac); }
   else await strike(foe, fsk, ally, fc);
   if (fxOn) { await sleep(250); await stClose(); }
 }
 
 
 async function runTurn() {
-  B.busy = true; B.pending = null;
+  B.busy = true; B.pending = null; B.msg = '';
+  B.reso = resonance();
   renderBattle();
   const entries = Object.entries(B.assign).map(([k, v]) => [+k, v]).sort((a, b) => a[0] - b[0]);
 
-  // 아군 재사용 대기 설정
-  for (const [ai, as] of entries) { const sk = SK[as.skill]; if (sk.cd) B.allies[ai].cds[as.skill] = sk.cd + 1; }
+  // 각성 자원 소모
+  for (const [, as] of entries) { const sk = SK[as.skill]; if (sk.awk) for (const a in sk.awk) B.pool[a] = Math.max(0, B.pool[a] - sk.awk[a]); }
+  renderBattle();
+  const rs = B.allies.filter(a => B.reso[a.uid]);
+  if (rs.length) { log(`<b class="h">공명</b> — ${rs.map(a => `${a.name} 위력 +${B.reso[a.uid]}`).join(', ')}`); await sleep(450); }
 
-  // 1) 방어
+  // 1) 방어 스킬은 턴 시작에 바로 굴린다
   for (const [ai, as] of entries) {
     if (as.mode !== 'guard') continue;
     const u = B.allies[ai], sk = SK[as.skill];
-    if (!u.alive) continue;
+    if (!u.alive || u.stag > 0) continue;
     B.acted.add(u.uid);
     const r = rollPower(u, sk, sk.coins);
     u.guard = r.p;
@@ -1924,55 +2246,72 @@ async function runTurn() {
     await sleep(550);
   }
 
-  // 2) 아군 직접 공격
+  // 2) 속도 순서대로 행동 (같으면 아군 먼저). 합은 둘 중 빠른 쪽 속도에 벌어진다
+  const ev = [];
   for (const [ai, as] of entries) {
-    if (as.mode !== 'direct' || over()) continue;
+    if (as.mode === 'guard') continue;
     const u = B.allies[ai];
-    if (!u.alive) continue;
-    let f = B.foes[as.foe];
-    if (!f.alive) f = B.foes.find(x => x.alive);
-    if (!f) break;
-    await oneSided(u, SK[as.skill], f);
-    await sleep(200);
+    if (!u.alive || u.stag > 0) continue;
+    if (as.mode === 'clash') ev.push({ k: 'clash', sp: Math.max(u.speeds[0], B.actions[as.act].speed), ai, as, side: 0 });
+    else ev.push({ k: 'ally', sp: u.speeds[0], ai, as, side: 0 });
   }
+  B.actions.forEach((act, i) => { if (engagedBy(i) == null) ev.push({ k: 'foe', sp: act.speed, act: i, side: 1 }); });
+  ev.sort((a, b) => b.sp - a.sp || a.side - b.side);
 
-  // 3) 적의 행동 (합 또는 일방 공격)
-  for (let i = 0; i < B.actions.length && !over(); i++) {
-    const act = B.actions[i], f = B.foes[act.foe];
-    if (!f.alive) continue;
-    const eb = engagedBy(i);
-    const ally = eb != null ? B.allies[eb] : null;
-    if (ally && ally.alive) await clash(ally, SK[B.assign[eb].skill], f, SK[act.skill]);
+  for (const e of ev) {
+    if (over()) break;
+    if (e.k === 'foe') await foeAct(B.actions[e.act]);
     else {
-      let t = B.allies[act.target];
-      if (!t.alive) t = pick(B.allies.filter(a => a.alive));
-      if (!t) break;
-      await oneSided(f, SK[act.skill], t);
+      const u = B.allies[e.ai], as = e.as, sk = SK[as.skill];
+      if (!u.alive || u.stag > 0) {
+        // 내가 흐트러지거나 쓰러졌으면 맞서려던 적의 공격이 그대로 들어온다
+        if (e.k === 'clash') await foeAct(B.actions[as.act]);
+        continue;
+      }
+      if (e.k === 'clash') {
+        const act = B.actions[as.act], f = B.foes[act.foe];
+        if (f.alive && f.stag <= 0) await clash(u, sk, f, SK[act.skill]);
+        else if (!sk.def) { const t = f.alive ? f : B.foes.find(x => x.alive); if (t) await oneSided(u, sk, t); }
+      } else {
+        let f = B.foes[as.foe];
+        if (!f.alive) f = B.foes.find(x => x.alive);
+        if (f) await oneSided(u, sk, f);
+      }
     }
-    await sleep(200);
+    await sleep(180);
   }
 
-  // 4) 합 상대가 먼저 쓰러져 행동하지 못한 아군은 다른 적을 공격
+  // 3) 쓴 스킬은 손에서 빠지고 새로 뽑는다
   for (const [ai, as] of entries) {
-    if (as.mode !== 'clash' || over()) continue;
     const u = B.allies[ai];
-    if (!u.alive || B.acted.has(u.uid)) continue;
-    const f = B.foes.find(x => x.alive);
-    if (f) { await oneSided(u, SK[as.skill], f); await sleep(200); }
+    if (as.src === 'h0' || as.src === 'h1') { u.hand.splice(as.src === 'h1' ? 1 : 0, 1); refillHand(u); }
   }
 
-  // 5) 턴 종료: 기믹, 화상, 상태 감소
+  // 4) 턴 종료: 기믹, 화상, 상태 감소, 흐트러짐 회복, 공황
   if (!over()) for (const u of [...B.allies, ...B.foes]) { const p = P(u); if (u.alive && p && p.end) p.end(u); }
   if (!over()) {
     for (const u of [...B.allies, ...B.foes]) {
-      if (u.alive && u.burn > 0) { const d = u.burn; u.burn--; log(`${u.name} 화상 피해 ${d}`); hurt(u, d); await sleep(260); }
+      if (!u.alive || !(u.burn > 0)) continue;
+      if (!u.burnC) u.burnC = 2;
+      const d = u.burn;
+      u.burnC--;
+      if (u.burnC <= 0) { u.burn = 0; u.burnC = 0; }
+      log(`${u.name} 화상 피해 ${d}`);
+      hurt(u, d); u.justStag = false;
+      await sleep(260);
     }
   }
   for (const u of [...B.allies, ...B.foes]) {
     for (const k in u.cds) if (u.cds[k] > 0) u.cds[k]--;
     if (u.vuln > 0) u.vuln--;
     u.guard = 0;
+    if (u.stag > 0) { u.stag--; if (!u.stag && u.alive) log(`${u.name} 흐트러짐에서 회복`); }
+    if (u.side === 'ally' && u.alive) {
+      if (u.panic) { u.panic = false; u.res = 0; }
+      else if (u.res <= -45) { u.panic = true; log(`<b>${u.name}</b> 공황! 다음 턴은 제멋대로 움직인다`); }
+    }
   }
+  B.reso = {};
   B.busy = false;
   const r = over();
   if (r === 'win') return winBattle();
