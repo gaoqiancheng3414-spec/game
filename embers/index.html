@@ -288,8 +288,8 @@
   .field .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.78));opacity:0;transition:opacity .3s;z-index:30}
   .field.focus .vig{opacity:1}
 
-  .unit{position:absolute;--uw:clamp(62px,10.8vh,108px);width:var(--uw);margin-left:calc(var(--uw)/-2);display:flex;flex-direction:column;align-items:center;transform-origin:50% 60%;transition:transform .25s,opacity .3s,filter .3s;will-change:transform}
-  .unit.back{--uw:clamp(56px,9.6vh,96px)}
+  .unit{position:absolute;--uw:clamp(68px,12vh,120px);width:var(--uw);margin-left:calc(var(--uw)/-2);display:flex;flex-direction:column;align-items:center;transform-origin:50% 60%;transition:transform .25s,opacity .3s,filter .3s;will-change:transform}
+  .unit.back{--uw:clamp(62px,10.8vh,108px)}
   .unit .spr{position:relative;width:100%;aspect-ratio:2/5;cursor:pointer;transition:transform .4s}
   .unit .spr svg{display:block;width:100%;height:100%;overflow:visible;transition:filter .2s}
   .unit .spr::after{content:'';position:absolute;left:-20%;right:-20%;bottom:-6px;height:14px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.75),transparent 70%);z-index:-1}
@@ -1218,18 +1218,47 @@ const ART = {
 /* ---------- 전신: 상반신(0~160) 아래로 허리·팔·다리·신발을 이어 그린다 ----------
    위쪽 경계(y≈157)는 상반신과 겹치게 칠하고, 외곽선은 옆과 아래에만 그어 이음매가 보이지 않게 한다. */
 const PC = (d, f, w = .9) => F(d + ' Z', f) + S(d, INK, w);
+// 전신 비율용 좌표 변환 (원래 상반신 좌표 → 전신 좌표). 머리:몸 ≈ 1:6.5
+const BK = .62;
+const FY = y => y <= 157 ? y * BK : y <= 193 ? 97.34 + (y - 157) * 1.185 : y <= 212 ? 140 + (y - 193) * 1.263 : 164 + (y - 212) * 1.675;
+const FK = y => y <= 193 ? BK : y <= 212 ? BK + (y - 193) / 19 * .16 : .78;
+const FX = (x, y) => 60 + (x - 60) * FK(y);
+function mapD(d) {
+  let out = '', cmd = '', nums = [], cx = 0, cy = 0;
+  const flush = () => {
+    if (!cmd) return;
+    const up = cmd.toUpperCase(), rel = cmd !== up;
+    if (up === 'Z') { out += 'Z '; return; }
+    const pts = [];
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      let x = nums[i], y = nums[i + 1];
+      if (rel) { x += cx; y += cy; }
+      pts.push([x, y]);
+      if (up !== 'C' || (i / 2) % 3 === 2) { cx = x; cy = y; }
+    }
+    out += (up === 'M' ? 'M' : up === 'C' ? 'C' : 'L') + pts.map(([x, y]) => FX(x, y).toFixed(1) + ' ' + FY(y).toFixed(1)).join(' ') + ' ';
+  };
+  d.replace(/([MLCZmlcz])|(-?\d*\.?\d+)/g, (m, c, n) => { if (c) { flush(); cmd = c; nums = []; } else nums.push(+n); return m; });
+  flush();
+  return out.trim();
+}
+const TP = s => s.replace(/ d="([^"]+)"/g, (m, d) => ` d="${mapD(d)}"`)
+  .replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g, (m, x, y, r) => `<circle cx="${FX(+x, +y).toFixed(1)}" cy="${FY(+y).toFixed(1)}" r="${(r * .75).toFixed(1)}"`)
+  .replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${(w * .8).toFixed(2)}"`);
 function lowerParts(o) {
   const y0 = 157, X = (sd, d) => (60 + sd * d).toFixed(1);
   const hw = o.hw, ww = o.ww, hip = o.hip ?? ww + 4, aw = o.armW ?? 13;
   const legTop = 204, foot = o.foot ?? 284, an = o.ankle ?? 8.5;
   const arms = o.arms === false ? [] : o.arms === 'L' ? [-1] : o.arms === 'R' ? [1] : [-1, 1];
-  let out = '';
+  let out = '', post = '', res = '';
+  const commit = () => { res += TP(out) + post; out = ''; post = ''; };  // 지금까지 그린 걸 변환해 확정
   // 다리 + 신발 (긴 치마면 신발 끝만)
   if (!o.gown) for (const sd of [-1, 1]) {
     out += PC(`M${X(sd, hip - 2)} ${legTop} C${X(sd, hip - 2)} 236 ${X(sd, an + 1.5)} 256 ${X(sd, an)} ${foot} L${X(sd, 3.2)} ${foot} C${X(sd, 2.6)} 256 ${X(sd, 1.6)} 236 ${X(sd, 1.2)} ${legTop}`, sd < 0 ? o.pants : (o.pantsS || o.pants));
     out += S(`M${X(sd, hip * .55)} 222 C${X(sd, hip * .5)} 240 ${X(sd, an * .8)} 258 ${X(sd, an * .75)} ${foot - 4}`, o.pantsL || shade(o.pants, -.3), .6, .6);
-    out += PC(`M${X(sd, an + .5)} ${foot - 3} C${X(sd, an + 1.5)} ${foot + 3} ${X(sd, an + 7)} ${foot + 4} ${X(sd, an + 8.5)} ${foot + 8} L${X(sd, 2.4)} ${foot + 8} L${X(sd, 2.6)} ${foot - 3}`, o.shoe);
-    out += S(`M${X(sd, an + 4)} ${foot + 3.5} C${X(sd, an + 6)} ${foot + 4.5} ${X(sd, an + 7.5)} ${foot + 5.5} ${X(sd, an + 8)} ${foot + 6.5}`, '#fff', .6, .25);
+    const fy = FY(foot), N = (d2) => (60 + sd * d2).toFixed(1), a2 = an * .78;
+    post += PC(`M${N(a2 + .6)} ${fy - 4} C${N(a2 + 1.2)} ${fy + 1} ${N(a2 + 5.5)} ${fy + 2} ${N(a2 + 6.8)} ${fy + 6.5} L${N(1.9)} ${fy + 6.5} L${N(2)} ${fy - 4}`, o.shoe, .75);
+    post += S(`M${N(a2 + 3)} ${fy + 2} C${N(a2 + 4.5)} ${fy + 2.8} ${N(a2 + 5.6)} ${fy + 3.6} ${N(a2 + 6.2)} ${fy + 5}`, '#fff', .5, .25);
   }
   // 몸통 (허리로 좁아졌다가 엉덩이로)
   const twL = arms.includes(-1) ? hw - aw : hw, twR = arms.includes(1) ? hw - aw : hw;
@@ -1252,11 +1281,14 @@ function lowerParts(o) {
     const xo = hw, xi = hw - aw, ae = o.armEnd ?? 207;
     out += PC(`M${X(sd, xo)} ${y0} C${X(sd, xo + 1)} 178 ${X(sd, xo - 2)} 194 ${X(sd, xo - 3)} ${ae} L${X(sd, xi - 1)} ${ae} C${X(sd, xi - 1)} 192 ${X(sd, xi)} 176 ${X(sd, xi)} ${y0}`, sd < 0 ? o.sleeve : (o.sleeveS || o.sleeve));
     if (o.cuff) out += PC(`M${X(sd, xo - 2.6)} ${ae - 5} L${X(sd, xo - 3)} ${ae} L${X(sd, xi - 1)} ${ae} L${X(sd, xi - .8)} ${ae - 5}`, o.cuff);
-    const hx = hw - aw / 2 - 2;
-    out += O(`M${X(sd, hx + 5)} ${ae - 1} C${X(sd, hx + 6)} ${ae + 8} ${X(sd, hx + 2)} ${ae + 12} ${X(sd, hx)} ${ae + 12} C${X(sd, hx - 3)} ${ae + 12} ${X(sd, hx - 6)} ${ae + 8} ${X(sd, hx - 5)} ${ae - 1} Z`, o.skin, .8);
-    out += S(`M${X(sd, hx + 2)} ${ae + 3} L${X(sd, hx + 2.4)} ${ae + 8}`, shade(o.skin, -.3), .5, .7);
+    const hx = (hw - aw / 2 - 2) * FK(ae), hy = FY(ae), N = (d2) => (60 + sd * d2).toFixed(1);
+    commit();
+    out += O(`M${N(hx + 4)} ${hy - 1.5} C${N(hx + 5)} ${hy + 7} ${N(hx + 1.6)} ${hy + 11} ${N(hx)} ${hy + 11} C${N(hx - 2.4)} ${hy + 11} ${N(hx - 5)} ${hy + 7} ${N(hx - 4)} ${hy - 1.5} Z`, o.skin, .7);
+    out += S(`M${N(hx + 1.6)} ${hy + 3} L${N(hx + 2)} ${hy + 7.5}`, shade(o.skin, -.3), .45, .7);
+    res += out; out = '';
   }
-  return { back: o.back || '', front: out + (o.front || '') };
+  commit();
+  return { back: TP(o.back || ''), front: res + TP(o.front || '') };
 }
 const LOWER = {
   rhea: { hw: 43, ww: 16, hip: 20, armW: 14, skin: '#f8dfcf', sleeve: '#7a1e2a', sleeveS: '#5a1420', cuff: '#3e0e16',
@@ -1314,7 +1346,7 @@ const LOWER = {
     mid2: PC('M47 157 L45 282 L54 282 L55 157', 'url(#au_g)') + PC('M73 157 L75 282 L66 282 L65 157', 'url(#au_g)') },
 };
 const FULL = {};
-for (const k in ART) { const L = lowerParts(LOWER[k]); FULL[k] = L.back + ART[k] + L.front; }
+for (const k in ART) { const L = lowerParts(LOWER[k]); FULL[k] = L.back + `<g transform="matrix(${BK} 0 0 ${BK} ${(60 * (1 - BK)).toFixed(1)} 0)">${ART[k]}</g>` + L.front; }
 const fullCache = {};
 function identFull(key, idn) {
   if (!idn || !idn.tint) return FULL[key];
