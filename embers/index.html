@@ -125,6 +125,46 @@
   @keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
   .lunge-up{transform:translateY(-8px)} .lunge-down{transform:translateY(8px)}
 
+  /* ---------- 슬롯 바 ---------- */
+  .battle.bar .unit .intents,.battle.bar .unit .asg{display:none}
+  .battle.bar .unit{--uw:clamp(50px,7.6vh,96px)} .battle.bar .unit.back{--uw:clamp(46px,6.9vh,86px)}
+  .battle.bar .field{min-height:200px}
+  .battle.bar .mid{min-height:0} .battle.bar .log{max-height:40px}
+  .battle.bar .unit.back{bottom:13% !important}
+  .sbar{position:relative;flex:none;display:flex;align-items:stretch;gap:10px;margin:0 -10px;padding:4px 12px 3px;background:linear-gradient(#1a1418,#120e12);border-bottom:1px solid var(--line);box-shadow:inset 0 1px 0 #3a2a2e}
+  .sb-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+  .sb-links .th{fill:none;stroke:#8a3040;stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}
+  .sb-links .cl{fill:none;stroke:#d9b46c;stroke-width:2.4;filter:drop-shadow(0 0 3px rgba(217,180,108,.7))}
+  .sb-links .clc{fill:#1f1a12;stroke:#d9b46c;stroke-width:1.2} .sb-links .clt{font-size:9px;fill:#d9b46c}
+  .sb-links .dr{fill:none;stroke:#ff5a5a;stroke-width:2;stroke-dasharray:6 3}
+  .sb-rows{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .sb-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .sb-g{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 5px 3px;border:1px solid #3a2a30;border-radius:6px;background:rgba(40,16,22,.5)}
+  .sb-body{font-size:10px;line-height:1.3;padding:0 8px;border-radius:9px;border:1px solid #5a2a34;background:#2a1418;color:#e8c8cc}
+  .sb-body.tgt{border-color:#ff5a5a;color:#fff;animation:tgp 1s infinite}
+  .sb-gs{display:flex;gap:5px}
+  .sb-none{font-size:10px;color:var(--dim);padding:10px 6px}
+  .sb-f,.sb-a{position:relative;width:64px;display:flex;flex-direction:column;align-items:center;cursor:pointer;text-align:center;line-height:1.15;transition:transform .12s}
+  .sb-f:hover,.sb-a:hover{transform:translateY(-2px)}
+  .sb-pt{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--ac);background:#0b0a0d;box-shadow:0 0 0 2px #120e12}
+  .sb-a .sb-pt{width:40px;height:40px;background:linear-gradient(160deg,var(--c),#0b0a0d);border-color:#6a5a50}
+  .sb-a.set .sb-pt{border-color:var(--ac)} .sb-a.sel .sb-pt{border-color:var(--gold);box-shadow:0 0 0 2px #120e12,0 0 12px 2px var(--gold)}
+  .sb-a.off{opacity:.45}
+  .sb-sp{position:absolute;top:-4px;left:4px;z-index:2;min-width:18px;height:18px;padding:0 3px;border-radius:4px;background:#d9b46c;color:#1a1208;font-weight:900;font-size:12px;line-height:18px;box-shadow:0 1px 3px #000}
+  .sb-f .sb-sp{background:#c8323c;color:#fff}
+  .sb-sk{margin-top:2px;font-size:10px;font-weight:700;max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-rg,.sb-to{display:none}
+  .sb-f.eng .sb-pt{border-color:#d9b46c;box-shadow:0 0 0 2px #120e12,0 0 10px #d9b46c}
+  .sb-f.tgt .sb-pt{animation:tgp 1s infinite} .sb-f.no{opacity:.35;cursor:not-allowed}
+  @keyframes tgp{50%{box-shadow:0 0 0 2px #120e12,0 0 14px 3px #ff5a5a}}
+  .sb-f .pk{position:absolute;top:20px;right:2px;font-style:normal;font-size:9px;font-weight:900;padding:0 3px;border-radius:3px;background:#000c}
+  .sb-ev{font-size:10px;font-weight:800;margin-top:1px;padding:0 4px;border-radius:3px;white-space:nowrap}
+  .sb-ev.hi,.pk.hi{color:#7ee08a} .sb-ev.mid,.pk.mid{color:#ffd27a} .sb-ev.lo,.pk.lo{color:#ff7a7a} .sb-ev.dir{color:#ff9a9a} .sb-ev.dim{color:var(--dim);font-weight:400}
+  .sb-mode{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .sb-mode button{min-width:60px;padding:4px 10px;font-size:12px;font-weight:800;border:1px solid #5a4626;border-radius:4px;background:#1e1810;color:var(--dim)}
+  .sb-mode button.on{background:linear-gradient(#5a4020,#3a2a14);color:#ffe2a0;border-color:var(--gold)}
+  .lb-ban.normal{min-height:70px;background:linear-gradient(120deg,#2a1a10,#16101a 70%);border-color:#5a4626} .lb-ban.normal b{font-size:18px}
+
   /* ---------- 로비 ---------- */
   .lobby{flex:1;min-height:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 30% 0%,#2a1016,transparent 60%),#0b0a0d}
   .lb-top{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:rgba(14,12,17,.9)}
@@ -1606,7 +1646,7 @@ function showForm(id, practice) {
   };
   const heroes = id ? G.joined : Object.keys(HEROES);
   app.innerHTML = `<div class="form"><h2 class="serif">인격 편성</h2>
-    <div class="sub">${id ? `${BATTLES[id].title}${practice ? ' (연습)' : ''} — 출격할 인격을 고르세요` : '인물마다 쓸 인격을 고르세요. 아직 합류하지 않은 인물의 인격도 미리 모아 둘 수 있어요.'}</div>
+    <div class="sub">${id ? `${BATTLES[id].title}${practice === 'normal' ? ` — ${BATTLES[id].foes.map(f => FOES[f].name).join(' · ')}` : practice ? ' (연습)' : ''} — 출격할 인격을 고르세요` : '인물마다 쓸 인격을 고르세요. 아직 합류하지 않은 인물의 인격도 미리 모아 둘 수 있어요.'}</div>
     ${heroes.map(k => `<div class="frow ${G.joined.includes(k) ? '' : 'away'}"><div class="fhd"><div class="fpt" style="--c:${HEROES[k].color}">${svgArt(identArt(k, curId(k)), true)}</div>${HEROES[k].name}${G.joined.includes(k) ? '' : '<span class="nj">미합류</span>'}</div>
       <div class="fids">${IDS[k].map(x => card(k, x)).join('')}</div></div>`).join('')}
     <div class="fbtns">${id ? `<button class="btn" id="fBack">로비로</button><button class="btn main" id="fGo">출격</button>` : '<button class="btn main" id="fBack">로비로</button>'}</div></div>`;
@@ -1616,6 +1656,17 @@ function showForm(id, practice) {
   if (go) go.onclick = () => beginBattle(id, practice);
 }
 
+/* ---------- 일반 전투: 이긴 전투에서 만난 잡몹으로 매번 새 조합 ---------- */
+function makeNormal() {
+  const seen = new Set();
+  G.cleared.forEach(id => BATTLES[id] && BATTLES[id].foes.forEach(f => { if (!FOES[f].boss) seen.add(f); }));
+  if (!seen.size) seen.add('rat');
+  const pool = [...seen], n = clamp(2 + Math.floor(G.cleared.length / 3) + (Math.random() < .4 ? 1 : 0), 2, 4);
+  BATTLES.normal = { title: '일반 전투', foes: Array.from({ length: n }, () => pick(pool)) };
+}
+let lastEv = 'win';   // 슬롯 바 표시: 승률 / 피해량
+let barAll = (() => { try { return localStorage.getItem('embers-bar') === '1'; } catch (e) { return false; } })();
+
 function startBattle(id, practice) {
   if (practice || G.joined.some(k => G.ids[k].length > 1)) return showForm(id, practice);
   beginBattle(id);
@@ -1624,7 +1675,8 @@ function beginBattle(id, practice) {
   const def = BATTLES[id];
   B = { id, title: def.title, allies: G.joined.map((k, i) => makeUnit(k, 'ally', i)), foes: def.foes.map((k, i) => makeUnit(k, 'foe', i)),
     turn: 0, actions: [], assign: {}, sel: 0, pending: null, busy: false, log: [], acted: new Set(),
-    pool: Object.fromEntries(Object.keys(AFF).map(k => [k, 0])), msg: '', reso: {}, preview: {}, practice: !!practice };
+    pool: Object.fromEntries(Object.keys(AFF).map(k => [k, 0])), msg: '', reso: {}, preview: {}, practice: !!practice,
+    normal: practice === 'normal', bar: practice === 'normal' || barAll, ev: lastEv };
   if (practice) B.allies.forEach(a => { a.hp = a.maxHp; });   // 연습은 체력 가득, 결과도 남지 않음
   app.onclick = battleClick;
   newTurn();
@@ -1840,11 +1892,14 @@ function renderBattle() {
       ${B.allies.map((a, ai) => unitHtml(a, ai, B.allies.length)).join('')}
       ${B.foes.map((f, fi) => unitHtml(f, fi, B.foes.length)).join('')}
     </div></div><div class="vig"></div></div>
+    ${B.bar && !B.busy ? barHtml() : ''}
     <div class="mid"><div class="clash" id="clash"></div><div class="log" id="log"></div></div>
     <div class="act">${actHtml()}</div></div>`;
+  if (B.bar) app.querySelector('.battle').classList.add('bar');
   document.documentElement.style.setProperty('--sp', speedMul);
   drawLog();
   drawLinks();
+  drawBarLinks();
 }
 
 // 전장 위 유닛: 아군은 왼쪽, 적은 오른쪽. 앞줄·뒷줄을 지그재그로 세움
@@ -1918,12 +1973,114 @@ function lunge(u) {
   el.classList.add(c); setTimeout(() => el.classList.remove(c), 180);
 }
 
+/* ---------- 슬롯 바: 속도 순 행동 칸을 한 줄로, 위는 적 · 아래는 아군 ---------- */
+// 합 승률 어림: 동전을 실제처럼 400번 던져 본다 (상태 변화 없이)
+function clashOdds(a, ask, f, fsk) {
+  const pa = ask.base + pb(a) + pPow(a, ask, f), pf = fsk.base + pb(f) + pPow(f, fsk, a);
+  const ba = pBonus(a, ask), bf = pBonus(f, fsk), ha = headChance(a), hf = headChance(f);
+  const roll = (base, b, h, n, g) => { let v = base; for (let i = 0; i < n; i++) v += Math.random() < h ? b : (g ? -2 : 0); return Math.max(0, v); };
+  let win = 0;
+  const N = 400;
+  for (let t = 0; t < N; t++) {
+    let ac = ask.coins, fc = fsk.coins, k = 0;
+    while (ac > 0 && fc > 0 && k++ < 30) {
+      const x = roll(pa, ba, ha, ac, ask.gamble), y = roll(pf, bf, hf, fc, fsk.gamble);
+      if (x > y) fc--; else if (y > x) ac--;
+    }
+    if (fc <= 0 && ac > 0) win++;
+  }
+  return win / N;
+}
+// 예상 피해: 동전 하나당 위력 범위 × 내성
+function dmgRange(a, sk, f) {
+  const lo = Math.max(0, sk.base + pb(a) + pPow(a, sk, f) - (sk.gamble ? 2 * sk.coins : 0)), hi = sk.base + pb(a) + pPow(a, sk, f) + pBonus(a, sk) * sk.coins;
+  const m = resOf(f, sk.type) * (f.vuln > 0 ? 1.3 : 1);
+  return [Math.round(lo * m), Math.round(hi * m), m];
+}
+const oddsCls = w => (w >= .7 ? 'hi' : w >= .45 ? 'mid' : 'lo');
+const oddsTxt = w => (w >= .85 ? '압도' : w >= .6 ? '우세' : w >= .4 ? '팽팽' : w >= .15 ? '열세' : '절망');
+function evHtml(a, sk, f, fsk) {
+  if (!sk || !f) return '';
+  if (sk.def === 'guard') return `<div class="sb-ev">막기 ${sk.base}~${sk.base + sk.bonus * sk.coins}</div>`;
+  if (B.ev === 'win') {
+    if (!fsk) return `<div class="sb-ev dir">일방 공격</div>`;
+    const w = clashOdds(a, sk, f, fsk);
+    return `<div class="sb-ev ${oddsCls(w)}" title="합 승률 어림 (동전 400번 시뮬레이션)">${oddsTxt(w)} ${Math.round(w * 100)}%</div>`;
+  }
+  if (sk.def) return `<div class="sb-ev">${DEF_NAME[sk.def]}</div>`;
+  const [lo, hi, m] = dmgRange(a, sk, f);
+  return `<div class="sb-ev ${m >= 1.5 ? 'hi' : m < 1 ? 'lo' : ''}" title="동전 하나당 예상 피해 (내성 ×${+m.toFixed(2)})">피해 ${lo}~${hi}</div>`;
+}
+function barHtml() {
+  const me = B.allies[B.sel], cur = currentSkill(), csk = cur ? SK[cur.id] : null;
+  // 적: 적마다 묶고, 묶음 안에서 행동 칸을 속도 순으로
+  const groups = B.foes.map((f, fi) => {
+    if (!f.alive) return '';
+    const acts = B.actions.map((a, ai) => [a, ai]).filter(([a]) => a.foe === fi).sort((x, y) => y[0].speed - x[0].speed);
+    const slots = acts.map(([a, ai]) => {
+      const sk = SK[a.skill], eb = engagedBy(ai), t = B.allies[a.target];
+      const ok = canPick(me) && (a.target === B.sel || me.speeds[0] > a.speed) && !(csk && csk.def && a.target !== B.sel);
+      // 고른 스킬로 이 칸과 합하면?
+      const peek = csk && csk.def !== 'guard' && ok && eb == null && B.ev === 'win'
+        ? (() => { const w = clashOdds(me, csk, f, sk); return `<i class="pk ${oddsCls(w)}">${Math.round(w * 100)}%</i>`; })() : '';
+      return `<div class="sb-f ${eb != null ? 'eng' : ''} ${B.pending ? (ok ? 'tgt' : 'no') : ''}" data-act="${ai}" style="--ac:${sk.aff ? AFF[sk.aff].c : '#888'}"
+        title="속도 ${a.speed} · ${sk.name} [${TYPE[sk.type] || ''}] ${rangeTxt(sk, f)} ${'●'.repeat(sk.coins)} → ${t ? t.name : '?'}${effTxt(sk) ? ' · ' + effTxt(sk) : ''}">
+        <span class="sb-sp">${a.speed}</span><div class="sb-pt">${svgArt(f.art, true)}</div>${peek}
+        <div class="sb-sk">${sk.name}</div><div class="sb-rg">${rangeTxt(sk, f)} ${'●'.repeat(sk.coins)}</div><div class="sb-to">→ ${t ? t.name : '?'}</div></div>`;
+    }).join('');
+    return `<div class="sb-g"><button class="sb-body ${B.pending && !(csk && csk.def) ? 'tgt' : ''}" data-foe="${fi}" title="${f.name}의 몸을 눌러 일방 공격">${f.name}${f.stag > 0 ? ' · 흐트러짐' : ''}</button><div class="sb-gs">${slots || '<div class="sb-none">행동 없음</div>'}</div></div>`;
+  }).join('');
+  const allies = B.allies.map((a, ai) => {
+    if (!a.alive) return '';
+    const as = B.assign[ai], sk = as ? SK[as.skill] : null;
+    let f = null, fsk = null;
+    if (as && as.mode === 'clash') { const act = B.actions[as.act]; f = B.foes[act.foe]; fsk = SK[act.skill]; }
+    if (as && as.mode === 'direct') f = B.foes[as.foe];
+    if (as && as.mode === 'guard') f = a;
+    const st = a.stag > 0 ? '흐트러짐' : a.panic ? '공황' : '';
+    return `<div class="sb-a ${B.sel === ai && canPick(a) ? 'sel' : ''} ${as ? 'set' : ''} ${canPick(a) ? '' : 'off'}" data-ally="${ai}" style="--c:${a.color};--ac:${sk && sk.aff ? AFF[sk.aff].c : '#555'}">
+      ${a.speeds.length ? `<span class="sb-sp">${a.speeds[0]}</span>` : ''}<div class="sb-pt">${svgArt(a.art, true)}</div>
+      <div class="sb-sk">${st || (sk ? sk.name : '—')}</div>${as ? evHtml(a, sk, f, fsk) : `<div class="sb-ev dim">${a.name}</div>`}</div>`;
+  }).join('');
+  return `<div class="sbar"><svg class="sb-links"></svg>
+    <div class="sb-rows"><div class="sb-row foes">${groups}</div><div class="sb-row allies">${allies}</div></div>
+    <div class="sb-mode"><button class="${B.ev === 'win' ? 'on' : ''}" data-ev="win">승률</button><button class="${B.ev === 'dmg' ? 'on' : ''}" data-ev="dmg">피해량</button></div></div>`;
+}
+function drawBarLinks() {
+  const bar = app.querySelector('.sbar'), svg = bar && bar.querySelector('.sb-links');
+  if (!svg) return;
+  const rb = bar.getBoundingClientRect();
+  const pt = (el, top) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - rb.left, (top ? r.top : r.bottom) - rb.top]; };
+  let out = '';
+  // 적이 노리는 아군 (합이 안 걸린 칸만, 흐리게)
+  B.actions.forEach((a, ai) => {
+    if (engagedBy(ai) != null) return;
+    const fe = bar.querySelector(`[data-act="${ai}"]`), al = bar.querySelector(`[data-ally="${a.target}"]`);
+    if (fe && al) { const p = pt(fe, false), q = pt(al, true); out += `<path class="th" d="M${p[0]} ${p[1]} C${p[0]} ${p[1] + 18} ${q[0]} ${q[1] - 18} ${q[0]} ${q[1]}"/>`; }
+  });
+  for (const k in B.assign) {
+    const as = B.assign[k], al = bar.querySelector(`[data-ally="${k}"]`);
+    if (!al) continue;
+    const q = pt(al, true);
+    if (as.mode === 'clash') {
+      const fe = bar.querySelector(`[data-act="${as.act}"]`); if (!fe) continue;
+      const p = pt(fe, false), m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      out += `<path class="cl" d="M${q[0]} ${q[1]} C${q[0]} ${q[1] - 18} ${p[0]} ${p[1] + 18} ${p[0]} ${p[1]}"/><circle cx="${m[0]}" cy="${m[1]}" r="8" class="clc"/><text x="${m[0]}" y="${m[1] + 3.5}" text-anchor="middle" class="clt">⚔</text>`;
+    } else if (as.mode === 'direct') {
+      const fe = bar.querySelector(`[data-foe="${as.foe}"]`); if (!fe) continue;
+      const p = pt(fe, false);
+      out += `<path class="dr" d="M${q[0]} ${q[1]} C${q[0]} ${q[1] - 24} ${p[0]} ${p[1] + 50} ${p[0]} ${p[1]}"/>`;
+    }
+  }
+  svg.innerHTML = out;
+}
+
 /* ---------- 배정 연결선: 누가 누구와 싸우는지 ---------- */
 function drawLinks() {
   const root = app.querySelector('.battle');
   if (!root || !B) return;
   const old = root.querySelector('.links'); if (old) old.remove();
-  if (B.busy) return;
+  if (B.busy || B.bar) return;
   const rb = root.getBoundingClientRect();
   const head = el => { const r = (el.querySelector('.spr') || el).getBoundingClientRect(); return [r.left + r.width / 2 - rb.left, r.top + r.height * .12 - rb.top]; };
   const chipPt = el => { const r = el.getBoundingClientRect(); return [r.left + r.width * .25 - rb.left, r.top + r.height / 2 - rb.top]; };
@@ -1955,7 +2112,7 @@ function drawLinks() {
     <marker id="mkD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff5a5a"/></marker>
     </defs>${out}</svg>`);
 }
-window.addEventListener('resize', () => { if (B && !B.busy) drawLinks(); });
+window.addEventListener('resize', () => { if (B && !B.busy) { drawLinks(); drawBarLinks(); } });
 
 /* ---------- 합 연출 무대 ---------- */
 let fxOn = (() => { try { return localStorage.getItem('embers-fx') !== '0'; } catch (e) { return true; } })();
@@ -2140,8 +2297,9 @@ function advanceSel() {
 
 function battleClick(e) {
   if (!B || B.busy) return;
-  const el = e.target.closest('[data-sk],[data-act],[data-foe],[data-ally],#bAuto,#bGo,#bHelp,#bSpeed,#bFx');
+  const el = e.target.closest('[data-sk],[data-act],[data-foe],[data-ally],[data-ev],#bAuto,#bGo,#bHelp,#bSpeed,#bFx');
   if (!el) return;
+  if (el.dataset.ev) { B.ev = lastEv = el.dataset.ev; return renderBattle(); }
   if (el.id === 'bHelp') return showHelp();
   if (el.id === 'bSpeed') { speedMul = speedMul === 1 ? 0.5 : 1; return renderBattle(); }
   if (el.id === 'bFx') { fxOn = !fxOn; try { localStorage.setItem('embers-fx', fxOn ? '1' : '0'); } catch (e) {} return renderBattle(); }
@@ -2605,9 +2763,10 @@ async function runTurn() {
 function winBattle() {
   refresh();
   if (B.practice) {
-    G.shards += 300; save();
-    return overlay(`<h2 class="serif" style="color:var(--gold)">연습 승리</h2><p>${B.title} 연습을 마쳤다. <b class="h">불씨 조각 +300</b></p>`,
-      [{ label: '로비로', main: true, fn: showLobby }]);
+    const got = B.normal ? 150 + 50 * B.foes.length : 300;
+    G.shards += got; save();
+    return overlay(`<h2 class="serif" style="color:var(--gold)">${B.normal ? '일반 전투 승리' : '연습 승리'}</h2><p>${B.normal ? '거리의 소란을 정리했다.' : `${B.title} 연습을 마쳤다.`} <b class="h">불씨 조각 +${got}</b></p>`,
+      B.normal ? [{ label: '로비로', fn: showLobby }, { label: '한 번 더', main: true, fn: () => { makeNormal(); showForm('normal', 'normal'); } }] : [{ label: '로비로', main: true, fn: showLobby }]);
   }
   // 체력 반영: 살아남으면 30% 회복, 쓰러졌으면 30%로 일어남
   B.allies.forEach(a => {
@@ -2624,7 +2783,7 @@ function winBattle() {
 }
 
 function loseBattle() {
-  if (B.practice) return overlay(`<h2 class="serif" style="color:var(--red)">연습 패배</h2><p>연습이라 잃은 건 없다. 다시 해 보자.</p>`,
+  if (B.practice) return overlay(`<h2 class="serif" style="color:var(--red)">${B.normal ? '일반 전투' : '연습'} 패배</h2><p>${B.normal ? '물러섰다. 잃은 건 없다.' : '연습이라 잃은 건 없다. 다시 해 보자.'}</p>`,
     [{ label: '로비로', main: true, fn: showLobby }]);
   overlay(`<h2 class="serif" style="color:var(--red)">패배</h2><p>잿불이 꺼져 간다… 하지만 사무소는 아직 문을 닫지 않았다.</p>`,
     [{ label: '로비로', fn: () => { G = loadSave(); fixG(); showLobby(); } }, { label: '다시 도전', main: true, fn: () => { G = loadSave(); fixG(); G.go = true; runStep(); } }]);
@@ -2705,6 +2864,7 @@ function showLobby() {
         <button class="lb-ban gacha" id="lbGacha" style="--c:${HEROES[fz[0]].color}">
           <div class="art">${svgArt(identArt(fz[0], fz[1]), false)}</div>
           <span class="k">인격 추출</span><b>${fz[1].name}</b><span class="s"><span class="rk r3">◆◆◆</span> ${HEROES[fz[0]].name} · 오늘의 소개</span></button>
+        <button class="lb-ban normal" id="lbNormal"><span class="k">반복 전투</span><b>일반 전투</b><span class="s">매번 다른 적 · 체력 가득 · 승리 시 불씨 조각 · 슬롯 바로 싸움</span></button>
         <div class="lb-row">
           <button class="lb-ban small" id="lbPractice" ${cleared.length ? '' : 'disabled'}><b>연습 전투</b><span class="s">${cleared.length ? '이긴 전투 다시 하기 · 불씨 +300' : '전투에서 이기면 열려요'}</span></button>
           <button class="lb-ban small" id="lbShop"><b>교환소</b><span class="s">잔불로 원하는 인격</span></button>
@@ -2722,6 +2882,7 @@ function showLobby() {
   document.getElementById('lbStory').onclick = () => { G.go = true; runStep(); };
   document.getElementById('lbGacha').onclick = showGacha;
   document.getElementById('lbShop').onclick = showShop;
+  document.getElementById('lbNormal').onclick = () => { makeNormal(); showForm('normal', 'normal'); };
   document.getElementById('lbPractice').onclick = () => showPractice(cleared);
 }
 function showPractice(list) {
@@ -2734,6 +2895,7 @@ function showSettings() {
   overlay(`<h2 class="serif">설정</h2>
     <p>전투 연출: <b>${fxOn ? '켜짐' : '꺼짐'}</b> · 전투 속도: <b>×${speedMul === 1 ? 1 : 2}</b> <span style="color:var(--dim)">(전투 화면 위쪽 버튼으로도 바꿀 수 있어요)</span></p>`,
     [{ label: '전투 방법', fn: () => showHelp(showLobby) }, { label: `연출 ${fxOn ? '끄기' : '켜기'}`, fn: () => { fxOn = !fxOn; try { localStorage.setItem('embers-fx', fxOn ? '1' : '0'); } catch (e) {} showSettings(); } },
+     { label: `슬롯 바: ${barAll ? '모든 전투' : '일반 전투만'}`, fn: () => { barAll = !barAll; try { localStorage.setItem('embers-bar', barAll ? '1' : '0'); } catch (e) {} showSettings(); } },
      { label: '타이틀로', fn: showTitle }, { label: '닫기', main: true, fn: () => {} }]);
 }
 
