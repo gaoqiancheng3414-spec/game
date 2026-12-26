@@ -125,6 +125,113 @@
   @keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
   .lunge-up{transform:translateY(-8px)} .lunge-down{transform:translateY(8px)}
 
+  /* ---------- 로비 ---------- */
+  .lobby{flex:1;min-height:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 30% 0%,#2a1016,transparent 60%),#0b0a0d}
+  .lb-top{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:rgba(14,12,17,.9)}
+  .lb-brand{letter-spacing:.3em;color:#f3ece6;font-size:15px}
+  .lb-cur{display:flex;gap:16px;font-weight:800;font-size:14px}
+  .lb-cur span{display:flex;align-items:center;gap:6px;background:#17131a;border:1px solid var(--line);border-radius:12px;padding:3px 12px 3px 6px}
+  .c-sh,.c-du{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px}
+  .c-sh{background:radial-gradient(circle at 35% 30%,#fff3c4,#e8873a 50%,#7a2a10);box-shadow:0 0 8px rgba(232,135,58,.7)}
+  .c-du{background:radial-gradient(circle at 35% 30%,#ffd0d0,#c8323c 55%,#4a0e16);box-shadow:0 0 8px rgba(200,50,60,.6)}
+  .lb-main{flex:1;min-height:0;display:flex;gap:14px;padding:14px 16px}
+  .lb-side{display:flex;flex-direction:column;gap:8px}
+  .lb-hero{width:58px;height:58px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--c),#0b0a0d);padding:0;opacity:.6;transition:.15s}
+  .lb-hero:hover{opacity:.9} .lb-hero.on{opacity:1;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px -2px var(--gold)}
+  .lb-frame{position:relative;flex:1;min-width:0;border:1px solid #4a2a30;border-radius:6px;overflow:hidden;background:#120a0e;box-shadow:inset 0 0 0 4px #17101a,inset 0 0 40px rgba(0,0,0,.8)}
+  .lb-frame .sky{position:absolute;left:4%;top:6%;width:52%;height:58%;border:6px solid #1e1418;border-radius:3px;box-shadow:0 0 0 1px #3a2228,0 10px 30px rgba(0,0,0,.6)}
+  .lb-room{position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(90deg,transparent 29.6%,#1e1418 29.6% 30.4%,transparent 30.4%) left 4% top 6%/52% 58% no-repeat,
+    linear-gradient(transparent 49.4%,#1e1418 49.4% 50.6%,transparent 50.6%) left 4% top 6%/52% 58% no-repeat,
+    linear-gradient(transparent 72%,#1a1216 72%,#120c10),
+    radial-gradient(ellipse at 75% 30%,rgba(232,135,58,.16),transparent 50%)}
+  .lb-room::after{content:'';position:absolute;left:0;right:0;top:72%;height:2px;background:#3a2228}
+  .lb-char{position:absolute;right:8%;bottom:-4%;height:104%;aspect-ratio:2/5;cursor:pointer;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7));animation:lbIn .5s cubic-bezier(.2,.9,.3,1)}
+  .lb-char svg{width:100%;height:100%;display:block}
+  @keyframes lbIn{from{opacity:0;transform:translateX(30px)}}
+  .lb-id{position:absolute;right:3%;top:5%;text-align:right;font-size:12px;color:var(--dim);text-shadow:0 2px 4px #000}
+  .lb-id b{display:block;font-size:26px;color:#f3ece6;letter-spacing:.1em}
+  .lb-say{position:absolute;left:4%;right:30%;bottom:5%;min-height:54px;padding:12px 18px;background:rgba(10,8,12,.88);border:1px solid var(--line);border-left:3px solid var(--gold);font-size:15px;line-height:1.6;font-family:"Noto Serif KR","Batang",serif}
+  .lb-right{width:min(330px,34vw);display:flex;flex-direction:column;gap:10px}
+  .lb-row{display:flex;gap:10px}
+  .lb-ban{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--panel);display:flex;flex-direction:column;justify-content:flex-end;gap:2px;transition:.15s}
+  .lb-ban:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+  .lb-ban:disabled{opacity:.45;cursor:default}
+  .lb-ban .k{font-size:11px;letter-spacing:.2em;color:var(--gold);position:relative}
+  .lb-ban b{font-size:22px;font-weight:900;letter-spacing:.05em;position:relative}
+  .lb-ban .s{font-size:12px;color:var(--dim);position:relative}
+  .lb-ban.story{min-height:110px;background:linear-gradient(120deg,#3a1018,#16101a 70%);border-color:#6a2430}
+  .lb-ban.story::before{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(rgba(232,135,58,.35),transparent 70%)}
+  .lb-ban.gacha{flex:1;min-height:150px;background:linear-gradient(160deg,var(--c),#0b0a0d 75%)}
+  .lb-ban.gacha .art{position:absolute;right:-10%;top:-6%;width:70%;height:130%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+  .lb-ban.gacha .art svg{width:100%;height:100%}
+  .lb-ban.gacha::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 60%);pointer-events:none}
+  .lb-ban.gacha > span,.lb-ban.gacha > b{z-index:1}
+  .lb-ban.small{flex:1;min-height:74px;padding:10px 12px} .lb-ban.small b{font-size:16px}
+  .lb-nav{display:flex;justify-content:center;gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line);background:rgba(14,12,17,.95)}
+  .lb-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:78px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);font-size:12px;color:var(--dim);transition:.15s}
+  .lb-nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .lb-nav button:hover{color:var(--gold);border-color:#5a4626} .lb-nav button.on{color:var(--gold);border-color:var(--gold);background:#2a2316}
+  .rk{letter-spacing:-1px;font-size:.9em} .rk.r1{color:#9a94a0} .rk.r2{color:#ff6a6a} .rk.r3{color:#ffcf5a;text-shadow:0 0 8px rgba(255,200,80,.7)}
+  .frow.away{opacity:.7} .fhd .nj{font-size:10px;color:var(--dim);font-weight:400}
+  .fbtns{display:flex;gap:8px}
+  .pr-list{display:flex;flex-direction:column;gap:8px;margin-top:10px} .pr-list .opt{width:100%}
+  /* 추출 */
+  .ga-main{flex:1;min-height:0;display:flex;gap:14px;padding:14px 16px}
+  .ga-ban{position:relative;flex:1;min-width:0;border:1px solid #5a4626;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#4a1c14,#0e0a0c 70%)}
+  .ga-ban::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 110%,rgba(255,200,120,.06) 0 4deg,transparent 4deg 12deg)}
+  .ga-arts{position:absolute;left:0;right:0;bottom:-2%;height:92%;display:flex;justify-content:center;align-items:flex-end;gap:0}
+  .ga-art{height:100%;aspect-ratio:2/5;margin:0 -2%;filter:drop-shadow(0 0 16px rgba(0,0,0,.8))} .ga-art:nth-child(2n){height:90%}
+  .ga-art svg{width:100%;height:100%}
+  .ga-title{position:absolute;left:0;right:0;top:0;padding:16px 20px;background:linear-gradient(rgba(0,0,0,.75),transparent)}
+  .ga-title .k{display:block;font-size:12px;letter-spacing:.3em;color:var(--gold)} .ga-title b{display:block;font-size:34px;letter-spacing:.15em;color:#fff;text-shadow:0 0 20px rgba(232,135,58,.6)}
+  .ga-title .s{font-size:12px;color:#cfc6d2}
+  .ga-side{width:min(340px,36vw);display:flex;flex-direction:column;gap:12px}
+  .ga-rates{flex:1;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:12px}
+  .ga-rates h3{font-size:14px;margin-bottom:8px;letter-spacing:.1em}
+  .ga-rates > div{margin-bottom:8px} .ga-rates > div b{float:right}
+  .ga-rates .ls{display:flex;flex-direction:column;color:var(--dim);margin-top:2px;padding-left:8px} .ga-rates .ls .got{color:var(--txt)} .ga-rates .ls .got::after{content:' ✓';color:var(--good)}
+  .ga-rates p{color:var(--dim);line-height:1.5;margin-top:6px}
+  .ga-btns{display:flex;gap:8px} .ga-btns .btn{flex:1;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:16px}
+  .ga-btns small{font-size:11px;font-weight:400;opacity:.85}
+  .ga-need{font-size:12px;color:#ff8a8a}
+  .pull{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(ellipse at center,#2a1418,#08060a 70%);position:relative;overflow:hidden}
+  .pull.r3{background:radial-gradient(ellipse at center,#3a2a10,#08060a 70%)}
+  .pl-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,230,160,.9),transparent 60%);opacity:0}
+  .pl-flash.go{animation:plf .7s ease-out}
+  @keyframes plf{0%{opacity:1}100%{opacity:0}}
+  .pl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,130px));gap:12px}
+  .pl-grid.n1{grid-template-columns:minmax(0,180px)}
+  .pc{aspect-ratio:3/4.2;perspective:800px;cursor:pointer;animation:pcIn .4s backwards;animation-delay:var(--d)}
+  @keyframes pcIn{from{opacity:0;transform:translateY(30px) scale(.9)}}
+  .pc-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+  .pc.open .pc-in{transform:rotateY(180deg)}
+  .pc-back,.pc-front{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;overflow:hidden}
+  .pc-back{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#1a1418 0 8px,#141016 8px 16px);border:1px solid #4a3a40}
+  .pc-back span{font-size:20px;letter-spacing:-2px;color:#6a6070}
+  .pc.r2 .pc-back{border-color:#c8323c;box-shadow:0 0 16px rgba(200,50,60,.5)} .pc.r2 .pc-back span{color:#ff6a6a}
+  .pc.r3 .pc-back{border-color:#ffcf5a;box-shadow:0 0 22px rgba(255,200,80,.7);animation:r3p 1s infinite} .pc.r3 .pc-back span{color:#ffcf5a}
+  @keyframes r3p{50%{box-shadow:0 0 34px rgba(255,200,80,1)}}
+  .pc-front{transform:rotateY(180deg);background:linear-gradient(170deg,var(--c),#0b0a0d 80%);border:1px solid var(--line)}
+  .pc.r2 .pc-front{border-color:#c8323c} .pc.r3 .pc-front{border-color:#ffcf5a;box-shadow:inset 0 0 20px rgba(255,200,80,.4)}
+  .pc-front .art{position:absolute;inset:0 0 22%} .pc-front .art svg{width:100%;height:100%}
+  .pc-front .cap{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:rgba(0,0,0,.8);font-size:10px;color:var(--dim);display:flex;flex-direction:column}
+  .pc-front .cap b{font-size:12px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-front em{position:absolute;top:6px;right:6px;font-style:normal;font-size:10px;font-weight:900;padding:1px 6px;border-radius:2px}
+  .pc-front .new{background:#ffcf5a;color:#111} .pc-front .dup{background:rgba(0,0,0,.7);color:#ff9a9a;border:1px solid #6a2430}
+  .pl-btns{display:flex;gap:10px}
+  /* 교환소 */
+  .sh-main{flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .sh-main h2{letter-spacing:.15em} .sh-main .sub{color:var(--dim);font-size:13px;margin-bottom:6px}
+  .sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;width:min(960px,100%)}
+  .sh-item{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:linear-gradient(170deg,var(--c),#0b0a0d 75%);display:flex;flex-direction:column}
+  .sh-item .art{height:150px} .sh-item .art svg{width:100%;height:100%}
+  .sh-item .cap{padding:6px 10px;background:rgba(0,0,0,.75);font-size:11px;color:var(--dim);display:flex;flex-direction:column}
+  .sh-item .cap b{color:var(--txt);font-size:13px}
+  .sh-item .btn{margin:8px;padding:6px 10px}
+  .sh-item.own{opacity:.6}
+  @media (max-width:760px){.lb-main,.ga-main{flex-direction:column}.lb-right,.ga-side{width:auto}.lb-side{flex-direction:row}.lb-frame{min-height:320px}}
+
   /* ---------- overlay / reward ---------- */
   .ov{position:fixed;inset:0;background:rgba(5,4,7,.82);display:flex;align-items:center;justify-content:center;z-index:50;animation:rise .25s;padding:16px}
   .ovbox{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--red);border-radius:6px;padding:24px 26px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
@@ -579,6 +686,23 @@ Object.assign(idOf('kito', 'sniper'), { skills: ['k10', 'k8', 'k2'], def: 'k9' }
 Object.assign(idOf('doyun', 'base'), { skills: ['d0', 'd1', 'd3'], def: 'd2' });
 Object.assign(idOf('doyun', 'guard'), { skills: ['d10', 'd4', 'd6'], def: 'd5' });
 Object.assign(idOf('doyun', 'exec'), { skills: ['d11', 'd7', 'd9'], def: 'd8' });
+
+/* ---------- 인격 등급 · 추출(뽑기) ----------
+   ◆ 기본 인격(처음부터 보유) / ◆◆ / ◆◆◆. 추출은 게임 안에서 버는 '불씨 조각'으로만 한다. */
+const RANKS = { rhea: { curtain: 3, lamp: 2 }, doyun: { guard: 2, exec: 3 }, serin: { choir: 3, garden: 2 }, kito: { dealer: 2, sniper: 3 } };
+for (const k in IDS) IDS[k].forEach(x => { x.rank = (RANKS[k] && RANKS[k][x.id]) || 1; });
+const GACHA = {
+  cost: 100,                         // 1회 불씨 조각
+  rates: { 3: .03, 2: .12, 1: .85 }, // 등급별 확률
+  dupDust: { 1: 5, 2: 30, 3: 100 },  // 중복이면 잔불로
+  shop: { 2: 150, 3: 400 },          // 교환소 가격(잔불)
+};
+const LINES = {
+  rhea: ['월세는 아직 사흘 남았어. ...아마도.', '의뢰가 들어오면 바로 나간다. 준비해 둬.', '그늘구역에도 불 하나쯤은 켜져 있어야지.', '커피 식기 전에 다음 일 얘기하자.', '겁나? 나도 그래. 그래도 가는 거야.'],
+  doyun: ['방패 손잡이 또 갈아야겠어. 경비 처리 되지?', '소장, 장부 좀 봐. 숫자가 빨개.', '앞은 내가 선다. 뒤나 잘 봐.', '빵집 할머니 식빵, 오늘도 맛있더라.', '무리하지 마. 다치면 내가 업고 와야 하니까.'],
+  serin: ['...불, 좀 더 따뜻하게 해 줄까?', '여기 사람들은 이상해. 나한테 안 데여.', '첨탑에선 이름 대신 번호로 불렀어.', '고양이가 창문에 왔었어. 불씨 하나 줬더니 갔어.', '...다녀왔어. 아니, 다녀올게.'],
+  kito: ['오늘 운세? 앞면. 아마도.', '빚? 갚을 거예요. 언젠가. 확률적으로는.', '소장님, 혹시 판돈... 아, 아닙니다.', '총알은 아껴 쓰는 편이에요. 비싸거든요.', '이 사무소에 거는 건, 꽤 괜찮은 베팅이었죠.'],
+};
 
 const BATTLES = {
   b1: { title: '녹슨 배수로', foes: ['rat', 'rat', 'rat'] },
@@ -1230,12 +1354,19 @@ let B = null;   // 전투 상태
 function newGame() {
   G = { step: 0, joined: ['rhea', 'doyun'], hp: {}, maxHp: {}, bonus: { power: 0, res: 0 } };
   for (const k in HEROES) { G.maxHp[k] = HEROES[k].hp; G.hp[k] = HEROES[k].hp; }
+  // 처음엔 기본 인격만. 나머지는 추출로 얻는다
+  G.ids = {}; for (const k in IDS) G.ids[k] = [IDS[k][0].id];
   fixG();
 }
 // 인격 정보 (예전 저장 파일에도 채워 넣음): 처음엔 기본 + 인격 하나가 열려 있음
 function fixG() {
   if (!G.ids) { G.ids = {}; for (const k in IDS) G.ids[k] = [IDS[k][0].id, IDS[k][1].id]; }
   if (!G.idSel) { G.idSel = {}; for (const k in IDS) G.idSel[k] = 'base'; }
+  if (G.shards == null) G.shards = 0;     // 불씨 조각: 추출 재화
+  if (G.dust == null) G.dust = 0;         // 잔불: 중복 인격이 바뀐 재화, 교환소에서 씀
+  if (G.pulls == null) G.pulls = 0;
+  if (!G.cleared) G.cleared = [];
+  if (!G.leader) G.leader = 'rhea';
 }
 const curId = key => idOf(key, G.idSel[key]);
 const lockedIds = () => G.joined.flatMap(k => IDS[k].filter(x => !G.ids[k].includes(x.id)).map(x => [k, x]));
@@ -1255,7 +1386,11 @@ function runStep() {
     case 'narr': return showVN(null, s.text);
     case 'say': return showVN(s, s.text);
     case 'tutorial': return showHelp(next);
-    case 'battle': return startBattle(s.id);
+    case 'battle':
+      // 첫 전투(튜토리얼)만 바로 시작하고, 이후 전투 앞에서는 로비로 돌아온다
+      if (s.id !== 'b1' && !G.go) return showLobby();
+      G.go = false;
+      return startBattle(s.id);
     case 'join': return showJoin(s);
     case 'reward': return showReward();
     case 'end': return showEnd();
@@ -1278,7 +1413,7 @@ function showTitle() {
       <button class="btn" id="tHelp">전투 방법</button>
     </div></div>`;
   document.getElementById('tNew').onclick = () => { newGame(); runStep(); };
-  document.getElementById('tCont').onclick = () => { G = loadSave(); runStep(); };
+  document.getElementById('tCont').onclick = () => { G = loadSave(); fixG(); showLobby(); };
   document.getElementById('tHelp').onclick = () => showHelp();
 }
 
@@ -1342,11 +1477,8 @@ function showReward() {
     { k: 'maxhp', name: '보강', desc: '모든 아군의 최대 체력 +10 (영구)' },
     { k: 'heal', name: '휴식', desc: '모든 아군의 체력을 완전히 회복' },
   ].filter(o => !o.ok || o.ok());
-  // 잠긴 인격이 있으면 '인격 각성'이 꼭 하나 나옴
-  const lk = lockedIds();
-  const aw = lk.length ? pick(lk) : null;
-  let opts = pool.sort(() => Math.random() - 0.5).slice(0, aw ? 2 : 3);
-  if (aw) opts = [{ k: 'awaken', name: '인격 각성', desc: `${HEROES[aw[0]].name}의 새 인격 [${aw[1].name}] 해방 — 기믹: ${PSV[aw[1].psv].name}`, aw }, ...opts];
+  // 추출 재화를 고를 수 있는 선택지가 늘 하나 나옴
+  const opts = [{ k: 'shards', name: '불씨 주머니', desc: '불씨 조각 +500 (인격 추출 5회)' }, ...pool.sort(() => Math.random() - 0.5).slice(0, 2)];
   app.onclick = null;
   app.innerHTML = `<div class="rewards"><h2 class="serif">한숨 돌리며</h2><div style="color:var(--dim);font-size:13px">하나를 고르세요</div>
     <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}"><b>${o.name}</b><span>${o.desc}</span></button>`).join('')}</div></div>`;
@@ -1356,17 +1488,18 @@ function showReward() {
     if (o.k === 'res') G.bonus.res += 8;
     if (o.k === 'maxhp') for (const k in HEROES) { G.maxHp[k] += 10; G.hp[k] += 10; }
     if (o.k === 'heal') for (const k in HEROES) G.hp[k] = G.maxHp[k];
-    if (o.k === 'awaken') { G.ids[o.aw[0]].push(o.aw[1].id); G.idSel[o.aw[0]] = o.aw[1].id; }
+    if (o.k === 'shards') G.shards += 500;
     next();
   });
 }
 
 function showEnd() {
-  clearSave();
+  // 저장은 지우지 않는다: 모은 인격과 재화를 들고 로비에서 계속 놀 수 있게
   app.innerHTML = `<div class="title"><div class="ember"></div><h1 class="serif" style="font-size:clamp(34px,7vw,60px)">끝</h1>
     <div class="tag">하지만 도시는 계속된다</div>
-    <div class="btns"><button class="btn main" id="eT">타이틀로</button></div></div>`;
+    <div class="btns"><button class="btn main" id="eL">로비로</button><button class="btn" id="eT">타이틀로</button></div></div>`;
   app.onclick = null;
+  document.getElementById('eL').onclick = showLobby;
   document.getElementById('eT').onclick = showTitle;
 }
 
@@ -1429,31 +1562,37 @@ function buildDeck(u) {
 function refillHand(u) { while (u.hand.length < 2) { if (!u.deck.length) u.deck = buildDeck(u); u.hand.push(u.deck.pop()); } }
 
 // 전투 전 인격 편성
-function showForm(id) {
+function showForm(id, practice) {
   app.onclick = null;
   const card = (k, x) => {
     const open = G.ids[k].includes(x.id), on = G.idSel[k] === x.id, p = PSV[x.psv];
-    if (!open) return `<button class="fid lock" disabled><b>???</b>잠긴 인격 — 보상의 '인격 각성'으로 해방</button>`;
-    return `<button class="fid ${on ? 'on' : ''}" data-h="${k}" data-i="${x.id}"><b>${x.name}<span class="hpd">체력 ${G.maxHp[k] + (x.hp || 0)}</span></b>
+    const rk = `<span class="rk r${x.rank}">${'◆'.repeat(x.rank)}</span>`;
+    if (!open) return `<button class="fid lock" disabled><b>${rk} ${x.name}</b>잠긴 인격 — <span class="h">인격 추출</span> 또는 <span class="h">교환소</span>에서 얻을 수 있어요</button>`;
+    return `<button class="fid ${on ? 'on' : ''}" data-h="${k}" data-i="${x.id}"><b>${rk} ${x.name}<span class="hpd">체력 ${G.maxHp[k] + (x.hp || 0)}</span></b>
       <span class="pn">◆ ${p.name}</span> — ${p.desc}<br>스킬 패: ${x.skills.map((s, i) => `${SK[s].name}×${3 - i}`).join(' · ')}<br>수비: ${SK[x.def].name} (${DEF_NAME[SK[x.def].def]})</button>`;
   };
-  app.innerHTML = `<div class="form"><h2 class="serif">인격 편성</h2><div class="sub">${BATTLES[id].title} — 출격할 인격을 고르세요</div>
-    ${G.joined.map(k => `<div class="frow"><div class="fhd"><div class="fpt" style="--c:${HEROES[k].color}">${svgArt(identArt(k, curId(k)), true)}</div>${HEROES[k].name}</div>
+  const heroes = id ? G.joined : Object.keys(HEROES);
+  app.innerHTML = `<div class="form"><h2 class="serif">인격 편성</h2>
+    <div class="sub">${id ? `${BATTLES[id].title}${practice ? ' (연습)' : ''} — 출격할 인격을 고르세요` : '인물마다 쓸 인격을 고르세요. 아직 합류하지 않은 인물의 인격도 미리 모아 둘 수 있어요.'}</div>
+    ${heroes.map(k => `<div class="frow ${G.joined.includes(k) ? '' : 'away'}"><div class="fhd"><div class="fpt" style="--c:${HEROES[k].color}">${svgArt(identArt(k, curId(k)), true)}</div>${HEROES[k].name}${G.joined.includes(k) ? '' : '<span class="nj">미합류</span>'}</div>
       <div class="fids">${IDS[k].map(x => card(k, x)).join('')}</div></div>`).join('')}
-    <button class="btn main" id="fGo">출격</button></div>`;
-  app.querySelectorAll('.fid[data-h]').forEach(b => b.onclick = () => { G.idSel[b.dataset.h] = b.dataset.i; save(); showForm(id); });
-  document.getElementById('fGo').onclick = () => beginBattle(id);
+    <div class="fbtns">${id ? `<button class="btn" id="fBack">로비로</button><button class="btn main" id="fGo">출격</button>` : '<button class="btn main" id="fBack">로비로</button>'}</div></div>`;
+  app.querySelectorAll('.fid[data-h]').forEach(b => b.onclick = () => { G.idSel[b.dataset.h] = b.dataset.i; save(); showForm(id, practice); });
+  document.getElementById('fBack').onclick = showLobby;
+  const go = document.getElementById('fGo');
+  if (go) go.onclick = () => beginBattle(id, practice);
 }
 
-function startBattle(id) {
-  if (G.joined.some(k => G.ids[k].length > 1)) return showForm(id);
+function startBattle(id, practice) {
+  if (practice || G.joined.some(k => G.ids[k].length > 1)) return showForm(id, practice);
   beginBattle(id);
 }
-function beginBattle(id) {
+function beginBattle(id, practice) {
   const def = BATTLES[id];
   B = { id, title: def.title, allies: G.joined.map((k, i) => makeUnit(k, 'ally', i)), foes: def.foes.map((k, i) => makeUnit(k, 'foe', i)),
     turn: 0, actions: [], assign: {}, sel: 0, pending: null, busy: false, log: [], acted: new Set(),
-    pool: Object.fromEntries(Object.keys(AFF).map(k => [k, 0])), msg: '', reso: {}, preview: {} };
+    pool: Object.fromEntries(Object.keys(AFF).map(k => [k, 0])), msg: '', reso: {}, preview: {}, practice: !!practice };
+  if (practice) B.allies.forEach(a => { a.hp = a.maxHp; });   // 연습은 체력 가득, 결과도 남지 않음
   app.onclick = battleClick;
   newTurn();
 }
@@ -2432,18 +2571,223 @@ async function runTurn() {
 
 function winBattle() {
   refresh();
+  if (B.practice) {
+    G.shards += 300; save();
+    return overlay(`<h2 class="serif" style="color:var(--gold)">연습 승리</h2><p>${B.title} 연습을 마쳤다. <b class="h">불씨 조각 +300</b></p>`,
+      [{ label: '로비로', main: true, fn: showLobby }]);
+  }
   // 체력 반영: 살아남으면 30% 회복, 쓰러졌으면 30%로 일어남
   B.allies.forEach(a => {
     const heal = Math.round(a.maxHp * 0.3);
     G.hp[a.key] = Math.max(1, (a.alive ? Math.min(a.maxHp, a.hp + heal) : heal) - a.hpAdd);
   });
-  overlay(`<h2 class="serif" style="color:var(--gold)">승리</h2><p>${B.title}을(를) 정리했다. 일행은 숨을 고르며 상처를 동여맨다. (체력 일부 회복)</p>`,
+  const first = !G.cleared.includes(B.id);
+  if (first) G.cleared.push(B.id);
+  const got = first ? 1000 : 300;
+  G.shards += got;
+  overlay(`<h2 class="serif" style="color:var(--gold)">승리</h2><p>${B.title}을(를) 정리했다. 일행은 숨을 고르며 상처를 동여맨다. (체력 일부 회복)</p>
+    <p><b class="h">불씨 조각 +${got}</b>${first ? ' <span style="color:var(--dim)">(첫 승리)</span>' : ''} — 로비의 <b>인격 추출</b>에서 쓸 수 있어요.</p>`,
     [{ label: '계속', main: true, fn: next }]);
 }
 
 function loseBattle() {
+  if (B.practice) return overlay(`<h2 class="serif" style="color:var(--red)">연습 패배</h2><p>연습이라 잃은 건 없다. 다시 해 보자.</p>`,
+    [{ label: '로비로', main: true, fn: showLobby }]);
   overlay(`<h2 class="serif" style="color:var(--red)">패배</h2><p>잿불이 꺼져 간다… 하지만 사무소는 아직 문을 닫지 않았다.</p>`,
-    [{ label: '타이틀로', fn: showTitle }, { label: '다시 도전', main: true, fn: () => { G = loadSave(); runStep(); } }]);
+    [{ label: '로비로', fn: () => { G = loadSave(); fixG(); showLobby(); } }, { label: '다시 도전', main: true, fn: () => { G = loadSave(); fixG(); G.go = true; runStep(); } }]);
+}
+
+/* =========================================================
+   로비
+   ========================================================= */
+const ICON = {
+  lobby: 'M4 11 L12 4 L20 11 L20 20 L14 20 L14 14 L10 14 L10 20 L4 20 Z',
+  form: 'M7 4 h10 v4 h-10 Z M5 10 h14 v10 h-14 Z M9 13 h6 M9 16 h6',
+  gacha: 'M12 3 L19 8 L16.5 20 L7.5 20 L5 8 Z M12 3 L12 20 M5 8 L19 8',
+  shop: 'M4 9 L6 4 L18 4 L20 9 Z M5 9 L5 20 L19 20 L19 9 M10 20 L10 14 L14 14 L14 20',
+  story: 'M5 4 L12 6 L19 4 L19 19 L12 21 L5 19 Z M12 6 L12 21',
+  gear: 'M12 8 a4 4 0 1 0 .01 0 Z M12 2 L13.5 5 L17 4 L17 7.5 L20.5 9 L18.5 12 L20.5 15 L17 16.5 L17 20 L13.5 19 L12 22 L10.5 19 L7 20 L7 16.5 L3.5 15 L5.5 12 L3.5 9 L7 7.5 L7 4 L10.5 5 Z',
+};
+const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+// 창밖 풍경: 아홉 첨탑의 도시
+const SKYLINE = `<svg class="sky" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="lbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0c12"/><stop offset=".7" stop-color="#3a1420"/><stop offset="1" stop-color="#5a2228"/></linearGradient></defs>
+  <rect width="400" height="160" fill="url(#lbS)"/>
+  ${[30, 70, 115, 160, 200, 240, 285, 330, 370].map((x, i) => { const h = [90, 120, 80, 135, 150, 128, 95, 118, 85][i]; return `<path d="M${x - 7} 160 L${x - 5} ${160 - h + 20} L${x} ${160 - h} L${x + 5} ${160 - h + 20} L${x + 7} 160 Z" fill="#12080c"/><circle cx="${x}" cy="${160 - h - 3}" r="2.2" fill="#ffd27a" opacity=".9"/>`; }).join('')}
+  <path d="M0 160 L0 128 L22 128 L22 118 L48 118 L48 132 L80 132 L80 112 L104 112 L104 136 L140 136 L140 120 L172 120 L172 138 L210 138 L210 116 L236 116 L236 134 L270 134 L270 122 L300 122 L300 138 L340 138 L340 114 L364 114 L364 130 L400 130 L400 160 Z" fill="#0a0508"/>
+  ${Array.from({ length: 26 }, (_, i) => `<rect x="${(i * 53) % 396}" y="${118 + (i * 7) % 18}" width="2.5" height="3" fill="#e8873a" opacity="${.35 + (i % 3) * .2}"/>`).join('')}
+</svg>`;
+let lobbyLine = null;
+function storyNext() {
+  for (let i = G.step; i < STORY.length; i++) {
+    const t = STORY[i];
+    if (t.t === 'battle') { let ch = ''; for (let j = i; j >= 0; j--) if (STORY[j].t === 'chapter') { ch = `${STORY[j].k} · ${STORY[j].title}`; break; } return { ch, title: BATTLES[t.id].title, id: t.id }; }
+    if (t.t === 'end') return { ch: '종장', title: '이야기의 끝', id: null };
+  }
+  return null;
+}
+function lobbyTop() {
+  return `<div class="lb-top"><div class="lb-brand serif">잿불 사무소</div>
+    <div class="lb-cur"><span title="불씨 조각 — 인격 추출에 씀"><i class="c-sh"></i>${G.shards.toLocaleString()}</span><span title="잔불 — 교환소에서 씀"><i class="c-du"></i>${G.dust.toLocaleString()}</span></div></div>`;
+}
+function lobbyNav(cur) {
+  const it = [['lobby', '로비'], ['form', '편성'], ['gacha', '추출'], ['shop', '교환소'], ['story', '이야기'], ['gear', '설정']];
+  return `<nav class="lb-nav">${it.map(([k, n]) => `<button class="${cur === k ? 'on' : ''}" data-nav="${k}">${ico(k)}<span>${n}</span></button>`).join('')}</nav>`;
+}
+function bindNav() {
+  app.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => {
+    const k = b.dataset.nav;
+    if (k === 'lobby') showLobby();
+    if (k === 'form') showForm();
+    if (k === 'gacha') showGacha();
+    if (k === 'shop') showShop();
+    if (k === 'story') { G.go = true; runStep(); }
+    if (k === 'gear') showSettings();
+  });
+}
+function showLobby() {
+  fixG(); B = null; save();
+  app.onclick = null;
+  if (!G.welcome) { G.welcome = true; G.shards += 1300; save(); setTimeout(() => overlay(`<h2 class="serif" style="color:var(--gold)">사무소에 온 걸 환영해</h2><p>이제부터 전투 사이마다 이곳 <b>로비</b>로 돌아옵니다.</p><p>시작 선물로 <b class="h">불씨 조각 1,300</b>을 받았어요. <b>인격 추출</b>에서 새 인격을 뽑아 보세요. 전투에서 이길 때마다 불씨 조각이 더 쌓입니다.</p>`, [{ label: '좋아', main: true, fn: showLobby }]), 50); }
+  const k = G.joined.includes(G.leader) ? G.leader : 'rhea';
+  const idn = curId(k), nx = storyNext();
+  const lines = LINES[k];
+  lobbyLine = (lobbyLine == null ? R(0, lines.length - 1) : lobbyLine) % lines.length;
+  const feat = Object.entries(IDS).flatMap(([h, xs]) => xs.filter(x => x.rank === 3).map(x => [h, x]));
+  const fz = feat[Math.floor(Date.now() / 86400000) % feat.length];
+  const cleared = G.cleared.filter(id => BATTLES[id]);
+  app.innerHTML = `<div class="lobby">${lobbyTop()}
+    <div class="lb-main">
+      <div class="lb-side">${G.joined.map(h => `<button class="lb-hero ${h === k ? 'on' : ''}" data-hero="${h}" title="${HEROES[h].name}" style="--c:${HEROES[h].color}">${svgArt(identArt(h, curId(h)), true)}</button>`).join('')}</div>
+      <div class="lb-frame">
+        ${SKYLINE}<div class="lb-room"></div>
+        <div class="lb-char" id="lbChar">${fullArt(identFull(k, idn))}</div>
+        <div class="lb-id"><span class="rk r${idn.rank}">${'◆'.repeat(idn.rank)}</span> ${idn.name}<b>${HEROES[k].name}</b></div>
+        <div class="lb-say"><span id="lbSay"></span></div>
+      </div>
+      <div class="lb-right">
+        <button class="lb-ban story" id="lbStory" ${nx ? '' : 'disabled'}>
+          <span class="k">${nx ? nx.ch : ''}</span><b>${nx ? (nx.id ? '이야기 계속' : '마지막 장면 보기') : '이야기 완료'}</b>
+          <span class="s">${nx && nx.id ? `다음 전투 — ${nx.title}` : ''}</span></button>
+        <button class="lb-ban gacha" id="lbGacha" style="--c:${HEROES[fz[0]].color}">
+          <div class="art">${svgArt(identArt(fz[0], fz[1]), false)}</div>
+          <span class="k">인격 추출</span><b>${fz[1].name}</b><span class="s"><span class="rk r3">◆◆◆</span> ${HEROES[fz[0]].name} · 오늘의 소개</span></button>
+        <div class="lb-row">
+          <button class="lb-ban small" id="lbPractice" ${cleared.length ? '' : 'disabled'}><b>연습 전투</b><span class="s">${cleared.length ? '이긴 전투 다시 하기 · 불씨 +300' : '전투에서 이기면 열려요'}</span></button>
+          <button class="lb-ban small" id="lbShop"><b>교환소</b><span class="s">잔불로 원하는 인격</span></button>
+        </div>
+      </div>
+    </div>
+    ${lobbyNav('lobby')}</div>`;
+  bindNav();
+  // 대사 타자 효과
+  const say = document.getElementById('lbSay'), txt = lines[lobbyLine];
+  let i = 0; clearInterval(typing);
+  typing = setInterval(() => { i++; say.textContent = txt.slice(0, i); if (i >= txt.length) clearInterval(typing); }, 35);
+  document.getElementById('lbChar').onclick = () => { lobbyLine++; showLobby(); };
+  app.querySelectorAll('[data-hero]').forEach(b => b.onclick = () => { G.leader = b.dataset.hero; lobbyLine = null; showLobby(); });
+  document.getElementById('lbStory').onclick = () => { G.go = true; runStep(); };
+  document.getElementById('lbGacha').onclick = showGacha;
+  document.getElementById('lbShop').onclick = showShop;
+  document.getElementById('lbPractice').onclick = () => showPractice(cleared);
+}
+function showPractice(list) {
+  overlay(`<h2 class="serif">연습 전투</h2><p>이긴 적 있는 전투를 다시 합니다. 체력은 가득 찬 채로 시작하고, 이기면 <b class="h">불씨 조각 +300</b>.</p>
+    <div class="pr-list">${list.map(id => `<button class="opt" data-pr="${id}"><b>${BATTLES[id].title}</b><span>${BATTLES[id].foes.map(f => FOES[f].name).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</span></button>`).join('')}</div>`,
+    [{ label: '닫기', fn: () => {} }]);
+  document.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { document.querySelector('.ov').remove(); startBattle(b.dataset.pr, true); });
+}
+function showSettings() {
+  overlay(`<h2 class="serif">설정</h2>
+    <p>전투 연출: <b>${fxOn ? '켜짐' : '꺼짐'}</b> · 전투 속도: <b>×${speedMul === 1 ? 1 : 2}</b> <span style="color:var(--dim)">(전투 화면 위쪽 버튼으로도 바꿀 수 있어요)</span></p>`,
+    [{ label: '전투 방법', fn: () => showHelp(showLobby) }, { label: `연출 ${fxOn ? '끄기' : '켜기'}`, fn: () => { fxOn = !fxOn; try { localStorage.setItem('embers-fx', fxOn ? '1' : '0'); } catch (e) {} showSettings(); } },
+     { label: '타이틀로', fn: showTitle }, { label: '닫기', main: true, fn: () => {} }]);
+}
+
+/* ---------- 인격 추출 ---------- */
+function allIds() { return Object.entries(IDS).flatMap(([h, xs]) => xs.map(x => [h, x])); }
+function rollOne(guarantee) {
+  let r = Math.random(), rank = r < GACHA.rates[3] ? 3 : r < GACHA.rates[3] + GACHA.rates[2] ? 2 : 1;
+  if (guarantee && rank < 2) rank = 2;
+  const [h, x] = pick(allIds().filter(([, x]) => x.rank === rank));
+  const isNew = !G.ids[h].includes(x.id);
+  let dust = 0;
+  if (isNew) G.ids[h].push(x.id); else { dust = GACHA.dupDust[rank]; G.dust += dust; }
+  return { h, x, rank, isNew, dust };
+}
+function showGacha() {
+  fixG(); app.onclick = null;
+  const own = allIds().filter(([h, x]) => G.ids[h].includes(x.id)).length, tot = allIds().length;
+  const r3 = allIds().filter(([, x]) => x.rank === 3), r2 = allIds().filter(([, x]) => x.rank === 2);
+  const list = arr => arr.map(([h, x]) => `<span class="${G.ids[h].includes(x.id) ? 'got' : ''}">${HEROES[h].name} — ${x.name}</span>`).join('');
+  app.innerHTML = `<div class="lobby">${lobbyTop()}
+    <div class="ga-main">
+      <div class="ga-ban">
+        <div class="ga-arts">${r3.map(([h, x]) => `<div class="ga-art" style="--c:${HEROES[h].color}">${fullArt(identFull(h, x))}</div>`).join('')}</div>
+        <div class="ga-title"><span class="k">인격 추출</span><b class="serif">잿불의 기억</b><span class="s">같은 인물의 다른 모습을 불러냅니다 · 보유 ${own}/${tot}</span></div>
+      </div>
+      <div class="ga-side">
+        <div class="ga-rates"><h3>확률</h3>
+          <div><span class="rk r3">◆◆◆</span><b>${GACHA.rates[3] * 100}%</b><div class="ls">${list(r3)}</div></div>
+          <div><span class="rk r2">◆◆</span><b>${GACHA.rates[2] * 100}%</b><div class="ls">${list(r2)}</div></div>
+          <div><span class="rk r1">◆</span><b>${Math.round(GACHA.rates[1] * 100)}%</b><div class="ls"><span>기본 인격 (이미 보유 — 잔불로 바뀜)</span></div></div>
+          <p>10회 추출은 마지막 칸에 <b>◆◆ 이상 1개 보장</b> · 중복 인격은 잔불로 바뀝니다 (◆ ${GACHA.dupDust[1]} · ◆◆ ${GACHA.dupDust[2]} · ◆◆◆ ${GACHA.dupDust[3]})</p></div>
+        <div class="ga-btns">
+          <button class="btn" id="gOne" ${G.shards < GACHA.cost ? 'disabled' : ''}>1회 추출<small>불씨 ${GACHA.cost}</small></button>
+          <button class="btn main" id="gTen" ${G.shards < GACHA.cost * 10 ? 'disabled' : ''}>10회 추출<small>불씨 ${GACHA.cost * 10}</small></button>
+        </div>
+        ${G.shards < GACHA.cost ? '<p class="ga-need">불씨 조각이 모자라요. 이야기 전투나 연습 전투에서 이기면 쌓여요.</p>' : ''}
+      </div>
+    </div>${lobbyNav('gacha')}</div>`;
+  bindNav();
+  document.getElementById('gOne').onclick = () => doPull(1);
+  document.getElementById('gTen').onclick = () => doPull(10);
+}
+function doPull(n) {
+  if (G.shards < GACHA.cost * n) return;
+  G.shards -= GACHA.cost * n;
+  const res = [];
+  for (let i = 0; i < n; i++) res.push(rollOne(n === 10 && i === 9 && !res.some(r => r.rank >= 2)));
+  G.pulls += n; save();
+  showPullResult(res);
+}
+function showPullResult(res) {
+  app.onclick = null;
+  const best = Math.max(...res.map(r => r.rank));
+  app.innerHTML = `<div class="pull r${best}">
+    <div class="pl-flash"></div>
+    <div class="pl-grid n${res.length}">${res.map((r, i) => `<div class="pc r${r.rank}" data-i="${i}" style="--d:${i * 70}ms">
+      <div class="pc-in"><div class="pc-back"><span>${'◆'.repeat(r.rank)}</span></div>
+        <div class="pc-front" style="--c:${HEROES[r.h].color}"><div class="art">${svgArt(identArt(r.h, r.x), false)}</div>
+          <div class="cap"><span class="rk r${r.rank}">${'◆'.repeat(r.rank)}</span><b>${r.x.name}</b><span>${HEROES[r.h].name}</span></div>
+          ${r.isNew ? '<em class="new">NEW</em>' : `<em class="dup">잔불 +${r.dust}</em>`}</div></div></div>`).join('')}</div>
+    <div class="pl-btns"><button class="btn" id="plAll">모두 열기</button><button class="btn main" id="plOk" style="display:none">확인</button></div></div>`;
+  const cards = [...app.querySelectorAll('.pc')];
+  const check = () => { if (cards.every(c => c.classList.contains('open'))) { document.getElementById('plAll').style.display = 'none'; document.getElementById('plOk').style.display = ''; } };
+  const open = c => { if (c.classList.contains('open')) return; c.classList.add('open'); if (c.classList.contains('r3')) { const f = app.querySelector('.pl-flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); } check(); };
+  cards.forEach(c => c.onclick = () => open(c));
+  document.getElementById('plAll').onclick = () => cards.forEach((c, i) => setTimeout(() => open(c), i * 110));
+  document.getElementById('plOk').onclick = showGacha;
+}
+
+/* ---------- 교환소 ---------- */
+function showShop() {
+  fixG(); app.onclick = null;
+  const items = allIds().filter(([, x]) => x.rank >= 2);
+  app.innerHTML = `<div class="lobby">${lobbyTop()}
+    <div class="sh-main"><h2 class="serif">교환소</h2><div class="sub">추출에서 겹친 인격은 잔불이 됩니다. 잔불로 원하는 인격을 바로 데려올 수 있어요.</div>
+      <div class="sh-grid">${items.map(([h, x]) => { const own = G.ids[h].includes(x.id), cost = GACHA.shop[x.rank];
+        return `<div class="sh-item ${own ? 'own' : ''}" style="--c:${HEROES[h].color}"><div class="art">${svgArt(identArt(h, x), false)}</div>
+          <div class="cap"><span class="rk r${x.rank}">${'◆'.repeat(x.rank)}</span><b>${x.name}</b><span>${HEROES[h].name} · ◆ ${PSV[x.psv].name}</span></div>
+          <button class="btn ${own ? '' : 'main'}" data-buy="${h}:${x.id}" ${own || G.dust < cost ? 'disabled' : ''}>${own ? '보유 중' : `<i class="c-du"></i> ${cost}`}</button></div>`; }).join('')}</div></div>
+    ${lobbyNav('shop')}</div>`;
+  bindNav();
+  app.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+    const [h, id] = b.dataset.buy.split(':'), x = idOf(h, id), cost = GACHA.shop[x.rank];
+    if (G.dust < cost || G.ids[h].includes(id)) return;
+    G.dust -= cost; G.ids[h].push(id); save();
+    overlay(`<h2 class="serif" style="color:var(--gold)">교환 완료</h2><p>${HEROES[h].name}의 인격 <b>[${x.name}]</b>을(를) 얻었다. <b>편성</b>에서 바꿀 수 있어요.</p>`, [{ label: '좋아', main: true, fn: showShop }]);
+  });
 }
 
 /* ---------- 키보드 ---------- */
