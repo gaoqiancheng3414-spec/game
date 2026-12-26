@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML 연습장</title>
+  <style>
+    body { font-family: "Malgun Gothic", sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; background: #f7f7fb; color: #222; }
+    header { background: #4a6cf7; color: #fff; padding: 20px; border-radius: 10px; }
+    section { background: #fff; margin: 20px 0; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    h2 { border-left: 5px solid #4a6cf7; padding-left: 10px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background: #eef1ff; }
+    button { background: #4a6cf7; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #3550c8; }
+    input, select, textarea { padding: 6px; margin: 4px 0; }
+    footer { text-align: center; color: #888; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <!-- 1. 머리말 -->
+  <header>
+    <h1>HTML 연습장</h1>
+    <p>여기 있는 태그들을 고쳐 보면서 HTML을 연습해 보세요.</p>
+  </header>
+
+  <!-- 2. 제목과 글자 꾸미기 -->
+  <section>
+    <h2>1. 글자 태그</h2>
+    <p>이것은 <strong>굵은 글씨</strong>, <em>기울인 글씨</em>, <mark>형광펜</mark>, <u>밑줄</u> 입니다.</p>
+    <p>줄을 바꾸려면<br>br 태그를 씁니다.</p>
+    <hr>
+    <h3>h3 제목</h3>
+    <h4>h4 제목</h4>
+  </section>
+
+  <!-- 3. 목록 -->
+  <section>
+    <h2>2. 목록</h2>
+    <h3>순서 없는 목록 (ul)</h3>
+    <ul>
+      <li>사과</li>
+      <li>바나나</li>
+      <li>포도</li>
+    </ul>
+    <h3>순서 있는 목록 (ol)</h3>
+    <ol>
+      <li>일어나기</li>
+      <li>세수하기</li>
+      <li>아침 먹기</li>
+    </ol>
+  </section>
+
+  <!-- 4. 링크와 이미지 -->
+  <section>
+    <h2>3. 링크와 이미지</h2>
+    <p><a href="https://developer.mozilla.org/ko/docs/Web/HTML" target="_blank">MDN HTML 문서 보러 가기</a></p>
+    <img src="https://picsum.photos/300/150" alt="연습용 랜덤 이미지" width="300">
+  </section>
+
+  <!-- 5. 표 -->
+  <section>
+    <h2>4. 표 (table)</h2>
+    <table>
+      <thead>
+        <tr><th>이름</th><th>나이</th><th>좋아하는 과목</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>철수</td><td>12</td><td>수학</td></tr>
+        <tr><td>영희</td><td>11</td><td>미술</td></tr>
+        <tr><td>민수</td><td>13</td><td>체육</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. 입력 폼 -->
+  <section>
+    <h2>5. 입력 폼 (form)</h2>
+    <form id="myForm">
+      <label>이름: <input type="text" id="name" placeholder="이름을 입력하세요"></label><br>
+      <label>색깔:
+        <select id="color">
+          <option value="빨강">빨강</option>
+          <option value="파랑">파랑</option>
+          <option value="초록">초록</option>
+        </select>
+      </label><br>
+      <label><input type="checkbox" id="agree"> 동의합니다</label><br>
+      <textarea id="memo" rows="3" cols="40" placeholder="하고 싶은 말"></textarea><br>
+      <button type="submit">제출</button>
+    </form>
+    <p id="result"></p>
+  </section>
+
+  <!-- 7. 간단한 자바스크립트 -->
+  <section>
+    <h2>6. 버튼 클릭 (JavaScript)</h2>
+    <p>클릭 수: <span id="count">0</span></p>
+    <button id="plus">+1</button>
+    <button id="reset">초기화</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 HTML 연습장</p>
+  </footer>
+
+  <script>
+    // 폼 제출하면 아래에 결과 보여주기
+    document.getElementById("myForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value || "이름 없음";
+      const color = document.getElementById("color").value;
+      const agree = document.getElementById("agree").checked ? "동의함" : "동의 안 함";
+      document.getElementById("result").textContent =
+        name + "님, 좋아하는 색은 " + color + "이고 " + agree + " 상태예요.";
+    });
+
+    // 클릭 카운터
+    let count = 0;
+    const countEl = document.getElementById("count");
+    document.getElementById("plus").onclick = () => { count++; countEl.textContent = count; };
+    document.getElementById("reset").onclick = () => { count = 0; countEl.textContent = count; };
+  </script>
+</body>
+</html>
