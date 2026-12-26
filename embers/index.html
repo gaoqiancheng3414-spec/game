@@ -1218,10 +1218,11 @@ const ART = {
 /* ---------- 전신: 상반신(0~160) 아래로 허리·팔·다리·신발을 이어 그린다 ----------
    위쪽 경계(y≈157)는 상반신과 겹치게 칠하고, 외곽선은 옆과 아래에만 그어 이음매가 보이지 않게 한다. */
 const PC = (d, f, w = .9) => F(d + ' Z', f) + S(d, INK, w);
-// 전신 비율용 좌표 변환 (원래 상반신 좌표 → 전신 좌표). 머리:몸 ≈ 1:6.5
-const BK = .62;
-const FY = y => y <= 157 ? y * BK : y <= 193 ? 97.34 + (y - 157) * 1.185 : y <= 212 ? 140 + (y - 193) * 1.263 : 164 + (y - 212) * 1.675;
-const FK = y => y <= 193 ? BK : y <= 212 ? BK + (y - 193) / 19 * .16 : .78;
+// 전신 비율용 좌표 변환 (원래 상반신 좌표 → 전신 좌표). 머리:몸 ≈ 1:5.5
+const BK = .72;                                   // 상반신 그림 축소 배율 (클수록 머리가 크고 몸이 짧음)
+const FS = 157 * BK, FW = FS + 36, FH = FW + 22;    // 이음매 · 허리 · 엉덩이 높이
+const FY = y => y <= 157 ? y * BK : y <= 193 ? FS + (y - 157) * (FW - FS) / 36 : y <= 212 ? FW + (y - 193) * (FH - FW) / 19 : FH + (y - 212) * (298 - FH) / 80;
+const FK = y => y <= 193 ? BK : y <= 212 ? BK + (y - 193) / 19 * .14 : BK + .14;
 const FX = (x, y) => 60 + (x - 60) * FK(y);
 function mapD(d) {
   let out = '', cmd = '', nums = [], cx = 0, cy = 0;
@@ -1256,7 +1257,7 @@ function lowerParts(o) {
   if (!o.gown) for (const sd of [-1, 1]) {
     out += PC(`M${X(sd, hip - 2)} ${legTop} C${X(sd, hip - 2)} 236 ${X(sd, an + 1.5)} 256 ${X(sd, an)} ${foot} L${X(sd, 3.2)} ${foot} C${X(sd, 2.6)} 256 ${X(sd, 1.6)} 236 ${X(sd, 1.2)} ${legTop}`, sd < 0 ? o.pants : (o.pantsS || o.pants));
     out += S(`M${X(sd, hip * .55)} 222 C${X(sd, hip * .5)} 240 ${X(sd, an * .8)} 258 ${X(sd, an * .75)} ${foot - 4}`, o.pantsL || shade(o.pants, -.3), .6, .6);
-    const fy = FY(foot), N = (d2) => (60 + sd * d2).toFixed(1), a2 = an * .78;
+    const fy = FY(foot), N = (d2) => (60 + sd * d2).toFixed(1), a2 = an * FK(foot);
     post += PC(`M${N(a2 + .6)} ${fy - 4} C${N(a2 + 1.2)} ${fy + 1} ${N(a2 + 5.5)} ${fy + 2} ${N(a2 + 6.8)} ${fy + 6.5} L${N(1.9)} ${fy + 6.5} L${N(2)} ${fy - 4}`, o.shoe, .75);
     post += S(`M${N(a2 + 3)} ${fy + 2} C${N(a2 + 4.5)} ${fy + 2.8} ${N(a2 + 5.6)} ${fy + 3.6} ${N(a2 + 6.2)} ${fy + 5}`, '#fff', .5, .25);
   }
