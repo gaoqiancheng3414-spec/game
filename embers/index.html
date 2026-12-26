@@ -35,6 +35,22 @@
   .title .tag{color:var(--dim);letter-spacing:.3em;font-size:13px;margin-bottom:26px}
   .title .ember{width:10px;height:10px;border-radius:50%;background:var(--burn);box-shadow:0 0 18px 6px rgba(232,135,58,.55);animation:flick 2.4s infinite}
   .title .btns{display:flex;flex-direction:column;gap:10px;min-width:220px}
+  .title .who{font-size:13px;color:var(--dim);margin:-14px 0 14px;display:flex;gap:10px;align-items:center} .title .who b{color:var(--gold)}
+  .title:has(.login){gap:8px} .title:has(.login) h1{font-size:clamp(34px,6.5vw,62px)} .title:has(.login) .tag{margin-bottom:8px}
+  .login{width:min(340px,90vw);display:flex;flex-direction:column;gap:10px;text-align:left;background:rgba(18,16,22,.9);border:1px solid var(--line);border-top:2px solid var(--red);border-radius:6px;padding:16px 18px}
+  .login .tabs{display:flex;margin:-4px 0 4px;border-bottom:1px solid var(--line)}
+  .login .tabs button{flex:1;padding:8px;background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);font-weight:700}
+  .login .tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+  .login label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+  .login input:not([type=checkbox]),.inp{background:#0e0c10;border:1px solid var(--line);border-radius:4px;padding:9px 10px;color:var(--txt);font-size:15px;font-family:inherit}
+  .login input:focus,.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .inp{width:100%}
+  .login .chk{flex-direction:row;align-items:center;gap:6px;font-size:12px;color:#cfc6d2;cursor:pointer}
+  .login .err,.ovbox .err{min-height:18px;font-size:12px;color:#ff8a8a}
+  .login .btn.ghost{background:none}
+  .login .note{font-size:11px;color:var(--dim);line-height:1.6}
+  .btn.danger{background:#5a1820;border-color:#c8323c;color:#fff}
+  .lb-user{margin-left:12px;font-family:inherit;letter-spacing:0;font-size:12px;color:var(--gold);padding:2px 8px;border:1px solid #5a4626;border-radius:10px}
   @keyframes flick{0%,100%{opacity:1}45%{opacity:.6}50%{opacity:.9}70%{opacity:.5}}
 
   /* ---------- story ---------- */
@@ -1488,9 +1504,69 @@ function fixG() {
 }
 const curId = key => idOf(key, G.idSel[key]);
 const lockedIds = () => G.joined.flatMap(k => IDS[k].filter(x => !G.ids[k].includes(x.id)).map(x => [k, x]));
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch (e) {} }
-function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { return null; } }
-function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+/* ---------- 계정 (이 기기 안에만 저장) ----------
+   계정 목록: { 이름: { salt, hash, at } } — 비밀번호는 소금을 친 SHA-256 해시로만 남긴다.
+   이 기기의 브라우저 저장소에 있으므로, 같은 기기를 쓰는 사람끼리 저장을 나누는 용도이지 강한 보안은 아니다. */
+const ACC_KEY = 'embers-accounts', USER_KEY = 'embers-user';
+let USER = null;   // 로그인한 이름, 게스트면 null
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const accounts = () => { try { return JSON.parse(ls.get(ACC_KEY)) || {}; } catch (e) { return {}; } };
+const saveKey = name => (name ? `${SAVE_KEY}:${name}` : SAVE_KEY);
+async function pwHash(pw, salt) {
+  const data = new TextEncoder().encode(salt + ':' + pw);
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  // crypto.subtle을 못 쓰는 환경(일부 file://)용 예비 해시
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let r = 0; r < 2000; r++) for (const b of data) { h1 = Math.imul(h1 ^ b, 16777619) >>> 0; h2 = Math.imul(h2 ^ (b + r), 2246822519) >>> 0; }
+  return 'f' + h1.toString(16) + h2.toString(16);
+}
+const newSalt = () => { const a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; }); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); };
+function checkName(n) {
+  if (n.length < 2 || n.length > 12) return '이름은 2~12글자로 지어 주세요.';
+  if (/[\s:<>"'&]/.test(n)) return '이름에 띄어쓰기나 : < > " \' & 는 쓸 수 없어요.';
+  return '';
+}
+async function signUp(name, pw, takeGuest) {
+  const acc = accounts();
+  const bad = checkName(name); if (bad) return bad;
+  if (acc[name]) return '이미 있는 이름이에요. 다른 이름을 쓰거나 로그인해 주세요.';
+  if (pw.length < 4) return '비밀번호는 4글자 이상으로 해 주세요.';
+  const salt = newSalt();
+  acc[name] = { salt, hash: await pwHash(pw, salt), at: Date.now() };
+  if (!ls.set(ACC_KEY, JSON.stringify(acc))) return '브라우저 저장소에 쓸 수 없어요 (사생활 보호 모드인지 확인해 주세요).';
+  // 게스트로 하던 저장을 새 계정으로 옮김
+  const g = ls.get(SAVE_KEY);
+  if (takeGuest && g) { ls.set(saveKey(name), g); ls.del(SAVE_KEY); }
+  return '';
+}
+async function logIn(name, pw, remember) {
+  const a = accounts()[name];
+  if (!a || (await pwHash(pw, a.salt)) !== a.hash) return '이름 또는 비밀번호가 맞지 않아요.';
+  USER = name;
+  if (remember) ls.set(USER_KEY, name); else ls.del(USER_KEY);
+  try { sessionStorage.setItem(USER_KEY, name); } catch (e) {}
+  return '';
+}
+function logOut() { USER = null; ls.del(USER_KEY); try { sessionStorage.removeItem(USER_KEY); } catch (e) {} G = null; B = null; showTitle(); }
+async function deleteAccount(pw) {
+  const acc = accounts(), a = acc[USER];
+  if (!a || (await pwHash(pw, a.salt)) !== a.hash) return '비밀번호가 맞지 않아요.';
+  delete acc[USER]; ls.set(ACC_KEY, JSON.stringify(acc)); ls.del(saveKey(USER));
+  logOut(); return '';
+}
+// 시작할 때: '로그인 유지'였거나 이 탭에서 로그인했던 이름이 아직 있으면 이어서
+(() => { let n = ls.get(USER_KEY); try { n = n || sessionStorage.getItem(USER_KEY); } catch (e) {} if (n && accounts()[n]) USER = n; })();
+
+function save() { ls.set(saveKey(USER), JSON.stringify(G)); }
+function loadSave() { try { return JSON.parse(ls.get(saveKey(USER))); } catch (e) { return null; } }
+function clearSave() { ls.del(saveKey(USER)); }
 
 function next() { G.step++; runStep(); }
 function runStep() {
@@ -1518,21 +1594,90 @@ function runStep() {
 /* =========================================================
    화면: 타이틀 / 이야기
    ========================================================= */
+let titleMode = null;   // null: 시작 메뉴 / 'login' / 'signup'
 function showTitle() {
+  if (!USER && titleMode !== 'guest') return showLogin(titleMode === 'signup' ? 'signup' : 'login');
   const sv = loadSave();
   app.onclick = null;
   app.innerHTML = `<div class="title">
     <div class="ember"></div>
     <h1 class="serif">잿불 사무소</h1>
     <div class="tag">그늘진 도시의 작은 사무소 이야기</div>
+    <div class="who">${USER ? `<b>${USER}</b> 님으로 로그인 중` : '게스트로 하는 중 <span class="dim">(이 기기의 게스트 저장 사용)</span>'}
+      <button class="sm" id="tOut">${USER ? '로그아웃' : '로그인하기'}</button></div>
     <div class="btns">
       <button class="btn main" id="tNew">새로 시작</button>
       <button class="btn" id="tCont" ${sv ? '' : 'disabled'}>이어하기</button>
       <button class="btn" id="tHelp">전투 방법</button>
     </div></div>`;
-  document.getElementById('tNew').onclick = () => { newGame(); runStep(); };
+  document.getElementById('tNew').onclick = () => {
+    if (sv) return overlay(`<h2 class="serif">새로 시작</h2><p>${USER ? `<b>${USER}</b>의 ` : '게스트 '}저장(인격·재화·진행)을 지우고 처음부터 시작해요. 되돌릴 수 없어요.</p>`,
+      [{ label: '취소', fn: () => {} }, { label: '처음부터', main: true, fn: () => { newGame(); runStep(); } }]);
+    newGame(); runStep();
+  };
   document.getElementById('tCont').onclick = () => { G = loadSave(); fixG(); showLobby(); };
   document.getElementById('tHelp').onclick = () => showHelp();
+  document.getElementById('tOut').onclick = () => { titleMode = null; if (USER) logOut(); else showLogin('login'); };
+}
+
+function showLogin(mode) {
+  titleMode = mode;
+  app.onclick = null;
+  const names = Object.keys(accounts());
+  const guest = !!ls.get(SAVE_KEY);
+  const up = mode === 'signup';
+  app.innerHTML = `<div class="title">
+    <div class="ember"></div>
+    <h1 class="serif">잿불 사무소</h1>
+    <div class="tag">그늘진 도시의 작은 사무소 이야기</div>
+    <form class="login" id="lgForm" autocomplete="on" novalidate>
+      <div class="tabs"><button type="button" class="${up ? '' : 'on'}" id="lgTabIn">로그인</button><button type="button" class="${up ? 'on' : ''}" id="lgTabUp">계정 만들기</button></div>
+      <label>이름<input id="lgName" name="username" autocomplete="username" maxlength="12" list="lgNames" placeholder="2~12글자" required></label>
+      ${!up && names.length ? `<datalist id="lgNames">${names.map(n => `<option value="${n}">`).join('')}</datalist>` : ''}
+      <label>비밀번호<input id="lgPw" type="password" name="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? '4글자 이상' : ''}" required></label>
+      ${up ? `<label>비밀번호 확인<input id="lgPw2" type="password" autocomplete="new-password" required></label>
+        ${guest ? '<label class="chk"><input type="checkbox" id="lgTake" checked> 게스트로 하던 저장을 이 계정으로 가져오기</label>' : ''}`
+        : '<label class="chk"><input type="checkbox" id="lgKeep" checked> 로그인 유지</label>'}
+      <div class="err" id="lgErr" role="alert"></div>
+      <button class="btn main" type="submit" id="lgGo">${up ? '계정 만들고 시작' : '로그인'}</button>
+      <button class="btn ghost" type="button" id="lgGuest">게스트로 하기</button>
+      <p class="note">계정과 저장은 <b>이 기기의 브라우저</b>에만 남아요. 다른 기기와는 공유되지 않고, 브라우저 데이터를 지우면 함께 지워져요.</p>
+    </form></div>`;
+  const $ = id => document.getElementById(id), err = m => { $('lgErr').textContent = m; };
+  $('lgName').focus();
+  $('lgTabIn').onclick = () => showLogin('login');
+  $('lgTabUp').onclick = () => showLogin('signup');
+  $('lgGuest').onclick = () => { titleMode = 'guest'; USER = null; showTitle(); };
+  $('lgForm').onsubmit = async e => {
+    e.preventDefault();
+    const name = $('lgName').value.trim(), pw = $('lgPw').value;
+    if (!name || !pw) return err('이름과 비밀번호를 넣어 주세요.');
+    $('lgGo').disabled = true;
+    let m = '';
+    if (up) {
+      if (pw !== $('lgPw2').value) m = '비밀번호 확인이 달라요.';
+      else m = await signUp(name, pw, $('lgTake') ? $('lgTake').checked : false);
+      if (!m) m = await logIn(name, pw, true);
+    } else m = await logIn(name, pw, $('lgKeep').checked);
+    $('lgGo').disabled = false;
+    if (m) { $('lgPw').value = ''; if ($('lgPw2')) $('lgPw2').value = ''; return err(m); }
+    titleMode = null;
+    showTitle();
+  };
+}
+function showDeleteAccount() {
+  overlay(`<h2 class="serif" style="color:var(--red)">계정 지우기</h2><p><b>${USER}</b> 계정과 그 저장(인격·재화·진행)을 이 기기에서 지워요. <b>되돌릴 수 없어요.</b></p>
+    <p><input type="password" id="daPw" class="inp" placeholder="비밀번호" autocomplete="current-password"></p><p class="err" id="daErr"></p>`,
+    [{ label: '취소', fn: () => {} }, { label: '지우기', fn: () => {} }]);
+  const ov = document.querySelector('.ov'), btn = ov.querySelectorAll('.btns .btn')[1];
+  btn.classList.add('danger');
+  // 기본 동작(창 닫기)을 막고 비밀번호를 확인한 뒤 지움
+  btn.onclick = async e => {
+    e.stopPropagation();
+    const m = await deleteAccount(document.getElementById('daPw').value);
+    if (m) document.getElementById('daErr').textContent = m; else ov.remove();
+  };
+  setTimeout(() => { const el = document.getElementById('daPw'); if (el) el.focus(); }, 30);
 }
 
 function portraitHtml(color, name, key) {
@@ -2864,7 +3009,7 @@ function storyNext() {
   return null;
 }
 function lobbyTop() {
-  return `<div class="lb-top"><div class="lb-brand serif">잿불 사무소</div>
+  return `<div class="lb-top"><div class="lb-brand serif">잿불 사무소<span class="lb-user">${USER ? USER : '게스트'}</span></div>
     <div class="lb-cur"><span title="불씨 조각 — 인격 추출에 씀"><i class="c-sh"></i>${G.shards.toLocaleString()}</span><span title="잔불 — 교환소에서 씀"><i class="c-du"></i>${G.dust.toLocaleString()}</span></div></div>`;
 }
 function lobbyNav(cur) {
@@ -2941,6 +3086,7 @@ function showSettings() {
     <p>전투 연출: <b>${fxOn ? '켜짐' : '꺼짐'}</b> · 전투 속도: <b>×${speedMul === 1 ? 1 : 2}</b> <span style="color:var(--dim)">(전투 화면 위쪽 버튼으로도 바꿀 수 있어요)</span></p>`,
     [{ label: '전투 방법', fn: () => showHelp(showLobby) }, { label: `연출 ${fxOn ? '끄기' : '켜기'}`, fn: () => { fxOn = !fxOn; try { localStorage.setItem('embers-fx', fxOn ? '1' : '0'); } catch (e) {} showSettings(); } },
      { label: `슬롯 바: ${barAll ? '모든 전투' : '일반 전투만'}`, fn: () => { barAll = !barAll; try { localStorage.setItem('embers-bar', barAll ? '1' : '0'); } catch (e) {} showSettings(); } },
+     ...(USER ? [{ label: '로그아웃', fn: logOut }, { label: '계정 지우기', fn: showDeleteAccount }] : [{ label: '로그인 / 계정 만들기', fn: () => { titleMode = null; showLogin('login'); } }]),
      { label: '타이틀로', fn: showTitle }, { label: '닫기', main: true, fn: () => {} }]);
 }
 
@@ -3032,6 +3178,7 @@ function showShop() {
 
 /* ---------- 키보드 ---------- */
 document.addEventListener('keydown', e => {
+  if (e.target && e.target.matches && e.target.matches('input, textarea')) return;
   if (document.querySelector('.ov')) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.querySelector('.ov .btn.main').click(); }
     return;
